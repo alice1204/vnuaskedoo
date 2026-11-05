@@ -72,104 +72,48 @@ def can_add_class(
 
     return True
 
-#Backtracking de tim lich hoc
+# Thuật toán Backtracking tìm thời khóa biểu
 def create_schedule(
     candidates: list,
     target_credits: int = 18,
     min_credits: int = 15,
     max_credits: int = 25,
 ):
-
     best_schedule = None
-    best_score = None
-
-    def evaluate(schedule, total_credits):
-
-        if not (
-            min_credits
-            <= total_credits
-            <= max_credits
-        ):
-            return None
-
-        retake_count = sum(
-            1
-            for item in schedule
-            if item["reason"] == "retake"
-        )
-
-        early_count = sum(
-            1
-            for item in schedule
-            if item["reason"] == "early"
-        )
-
-        normal_count = sum(
-            1
-            for item in schedule
-            if item["reason"] == "normal"
-        )
-
-        school_days = set()
-
-        for item in schedule:
-            for time_text in item["times"]:
-
-                day, _, _ = parse_time(
-                    time_text
-                )
-
-                school_days.add(day)
-
-        # Tuple nhỏ hơn = lịch tốt hơn
-        return (
-            -retake_count,
-            abs(target_credits - total_credits),
-            early_count,
-            len(school_days),
-            -normal_count,
-        )
+    best_diff = float("inf")
 
     def backtrack(
         index: int,
         current_schedule: list,
         current_credits: int,
-    ):
+    ) -> bool:
+        nonlocal best_schedule, best_diff
 
-        nonlocal best_schedule
-        nonlocal best_score
-
-        # Vượt giới hạn tín chỉ -> dừng nhánh
+        # CẮT TỈA: Nếu vượt quá số tín chỉ tối đa -> dừng nhánh
         if current_credits > max_credits:
-            return
+            return False
 
-        # Đánh giá lịch hiện tại
-        score = evaluate(
-            current_schedule,
-            current_credits
-        )
+        # ĐIỀU KIỆN DỪNG HOÀN HẢO: Đạt đúng số tín chỉ mục tiêu -> Dừng ngay
+        if current_credits == target_credits:
+            best_schedule = current_schedule.copy()
+            best_diff = 0
+            return True
 
-        if score is not None:
+        # Lưu lại phương án dự phòng hợp lệ nếu nằm trong khoảng [min_credits, max_credits]
+        if min_credits <= current_credits <= max_credits:
+            diff = abs(target_credits - current_credits)
+            if diff < best_diff:
+                best_diff = diff
+                best_schedule = current_schedule.copy()
 
-            if (
-                best_score is None
-                or score < best_score
-            ):
-                best_score = score
-                best_schedule = (
-                    current_schedule.copy()
-                )
-
-        # Đã xét hết môn
+        # Đã duyệt hết danh sách môn học
         if index >= len(candidates):
-            return
+            return False
 
         course = candidates[index]
 
-        # PHƯƠNG ÁN 1:
-        # thử chọn môn này
+        # PHƯƠNG ÁN 1: Thử chọn một lớp của môn này
         for class_info in course["classes"]:
-
             item = {
                 "course_code": course["code"],
                 "course_name": course["name"],
@@ -179,30 +123,31 @@ def create_schedule(
                 "times": class_info["times"],
             }
 
-            if can_add_class(
-                current_schedule,
-                item
-            ):
+            # Kiểm tra ràng buộc cứng: Không trùng lịch
+            if can_add_class(current_schedule, item):
+                current_schedule.append(item)  # Thử chọn
 
-                current_schedule.append(item)
-
-                backtrack(
+                # Đệ quy sang môn tiếp theo
+                if backtrack(
                     index + 1,
                     current_schedule,
-                    current_credits
-                    + course["credits"],
-                )
+                    current_credits + course["credits"],
+                ):
+                    return True  # Tìm thấy phương án tối ưu -> thoát luôn
 
-                current_schedule.pop()
+                current_schedule.pop()  # Quay lui: Bỏ lớp này ra để thử phương án khác
 
-        # PHƯƠNG ÁN 2:
-        # không chọn môn này
-        backtrack(
+        # PHƯƠNG ÁN 2: Bỏ qua môn này, xét môn tiếp theo
+        if backtrack(
             index + 1,
             current_schedule,
             current_credits,
-        )
+        ):
+            return True
 
+        return False
+
+    # Bắt đầu duyệt từ môn đầu tiên (index = 0)
     backtrack(
         index=0,
         current_schedule=[],
@@ -210,13 +155,11 @@ def create_schedule(
     )
 
     if best_schedule is None:
-
         return {
             "success": False,
             "schedule": [],
             "total_credits": 0,
-            "message":
-                "Không tìm được lịch đáp ứng điều kiện.",
+            "message": "Không tìm được lịch đáp ứng điều kiện.",
         }
 
     total_credits = sum(
