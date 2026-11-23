@@ -255,14 +255,36 @@ def verify_migration(db):
 
 
 def main():
+    import argparse
+    parser = argparse.ArgumentParser(description="Di trú dữ liệu lên MongoDB Atlas")
+    parser.add_argument(
+        "--collection",
+        choices=["all", "students", "curriculums", "course_equivalents", "opened_courses", "regulations", "grades"],
+        default="all",
+        help="Chỉ định collection cần nạp (mặc định: all)"
+    )
+    args = parser.parse_args()
+
     db = get_mongo_db()
-    migrate_students(db)
-    migrate_curriculums(db)
-    migrate_equivalents(db)
-    migrate_opened_courses(db)
-    migrate_regulations(db)
-    migrate_grades(db)
-    verify_migration(db)
+    if args.collection in ("all", "students"):
+        migrate_students(db)
+    if args.collection in ("all", "curriculums"):
+        migrate_curriculums(db)
+    if args.collection in ("all", "course_equivalents"):
+        migrate_equivalents(db)
+    if args.collection in ("all", "opened_courses"):
+        migrate_opened_courses(db)
+    if args.collection in ("all", "regulations"):
+        migrate_regulations(db)
+    if args.collection in ("all", "grades"):
+        migrate_grades(db)
+
+    if args.collection == "all":
+        verify_migration(db)
+    else:
+        c_name = args.collection
+        count = db[c_name].count_documents({})
+        print(f"\n[+] Đã kiểm tra collection '{c_name}': hiện có {count} documents.")
 
 
 if __name__ == "__main__":

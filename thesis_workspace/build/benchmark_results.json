@@ -1,0 +1,176 @@
+{
+  "candidates": {
+    "early_ms": 148.18774099927396,
+    "normal_ms": 140.50270800013095
+  },
+  "backtracking": [
+    {
+      "target_credits": 15,
+      "avg_ms": 0.578818004578352,
+      "min_ms": 0.493000028654933,
+      "max_ms": 1.145599875599146,
+      "achieved_credits": 15,
+      "num_classes": 6,
+      "success": true
+    },
+    {
+      "target_credits": 18,
+      "avg_ms": 0.25249998550862074,
+      "min_ms": 0.2041999250650406,
+      "max_ms": 0.4640000406652689,
+      "achieved_credits": 18,
+      "num_classes": 7,
+      "success": true
+    },
+    {
+      "target_credits": 20,
+      "avg_ms": 0.12608397286385298,
+      "min_ms": 0.10089995339512825,
+      "max_ms": 0.3774999640882015,
+      "achieved_credits": 20,
+      "num_classes": 8,
+      "success": true
+    },
+    {
+      "target_credits": 22,
+      "avg_ms": 0.6521520018577576,
+      "min_ms": 0.5232999101281166,
+      "max_ms": 1.228200038895011,
+      "achieved_credits": 22,
+      "num_classes": 8,
+      "success": true
+    },
+    {
+      "target_credits": 25,
+      "avg_ms": 15.121791991405189,
+      "min_ms": 13.953199842944741,
+      "max_ms": 17.308799782767892,
+      "achieved_credits": 24,
+      "num_classes": 9,
+      "success": true
+    }
+  ],
+  "regulations": [
+    {
+      "query": "cảnh báo học tập mức 1 và điều kiện buộc thôi học",
+      "avg_ms": 27.810666640289128,
+      "retrieved_chunks": 4,
+      "unique_articles": 4,
+      "sample_articles": [
+        23,
+        2,
+        34,
+        30
+      ]
+    },
+    {
+      "query": "điều kiện cấm thi kết thúc học phần do nghỉ nhiều",
+      "avg_ms": 27.796603343449533,
+      "retrieved_chunks": 4,
+      "unique_articles": 2,
+      "sample_articles": [
+        19,
+        18,
+        19,
+        18
+      ]
+    },
+    {
+      "query": "thang điểm 10 quy đổi sang điểm chữ và thang điểm 4 Điều 21",
+      "avg_ms": 27.61733333269755,
+      "retrieved_chunks": 4,
+      "unique_articles": 2,
+      "sample_articles": [
+        21,
+        21,
+        21,
+        45
+      ]
+    },
+    {
+      "query": "học bổng khuyến khích học tập cho sinh viên",
+      "avg_ms": 24.727480004852016,
+      "retrieved_chunks": 4,
+      "unique_articles": 2,
+      "sample_articles": [
+        0,
+        0,
+        0,
+        2
+      ]
+    },
+    {
+      "query": "quy định làm khóa luận tốt nghiệp và học phần thay thế Điều 25",
+      "avg_ms": 30.24511666347583,
+      "retrieved_chunks": 4,
+      "unique_articles": 1,
+      "sample_articles": [
+        25,
+        25,
+        25,
+        25
+      ]
+    },
+    {
+      "query": "chuẩn đầu ra ngoại ngữ tiếng Anh và quy đổi chứng chỉ",
+      "avg_ms": 30.184213335936267,
+      "retrieved_chunks": 4,
+      "unique_articles": 3,
+      "sample_articles": [
+        45,
+        27,
+        0,
+        45
+      ]
+    },
+    {
+      "query": "thủ tục xin rút học phần trong học kỳ chính",
+      "avg_ms": 33.54321331717074,
+      "retrieved_chunks": 4,
+      "unique_articles": 4,
+      "sample_articles": [
+        14,
+        0,
+        32,
+        22
+      ]
+    },
+    {
+      "query": "quy định nghỉ học tạm thời và bảo lưu kết quả",
+      "avg_ms": 32.52646669279784,
+      "retrieved_chunks": 4,
+      "unique_articles": 3,
+      "sample_articles": [
+        29,
+        29,
+        24,
+        4
+      ]
+    },
+    {
+      "query": "quy chế tính điểm rèn luyện sinh viên",
+      "avg_ms": 29.17944334913045,
+      "retrieved_chunks": 4,
+      "unique_articles": 3,
+      "sample_articles": [
+        0,
+        0,
+        18,
+        30
+      ]
+    },
+    {
+      "query": "học lại học cải thiện điểm D để nâng GPA",
+      "avg_ms": 26.768073346465826,
+      "retrieved_chunks": 4,
+      "unique_articles": 4,
+      "sample_articles": [
+        15,
+        21,
+        0,
+        27
+      ]
+    }
+  ],
+  "charts_generated": false
+}

@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1,
+    "cite_key": "Chuyển đổi số trong giáo dục đại học và tự động hóa học vụ",
+    "topic": "Chuyển đổi số trong giáo dục đại học và tự động hóa học vụ",
+    "ieee_text": "Thủ tướng Chính phủ, \"Quyết định số 131/QĐ-TTg phê duyệt Đề án Tăng cường ứng dụng công nghệ thông tin và chuyển đổi số trong giáo dục và đào tạo giai đoạn 2022 - 2025, định hướng đến năm 2030,\" Hà Nội, Việt Nam, ngày 25 tháng 01 năm 2022."
+  },
+  {
+    "id": 2,
+    "cite_key": "Ứng dụng AI và hệ thống cố vấn học tập thông minh",
+    "topic": "Ứng dụng AI và hệ thống cố vấn học tập thông minh",
+    "ieee_text": "O. Zawacki-Richter, V. I. Marín, M. Bond, and F. Gouverneur, \"Systematic review of research on artificial intelligence applications in higher education – where are the educators?,\" *Int. J. Educ. Technol. High. Educ.*, vol. 16, no. 1, Art. no. 39, Oct. 2019, doi: 10.1186/s41239-019-0171-0."
+  },
+  {
+    "id": 3,
+    "cite_key": "Quy chế đào tạo đại học theo hệ thống tín chỉ",
+    "topic": "Quy chế đào tạo đại học theo hệ thống tín chỉ",
+    "ieee_text": "Bộ Giáo dục và Đào tạo, \"Thông tư số 08/2021/TT-BGDĐT ban hành Quy chế đào tạo trình độ đại học,\" Hà Nội, Việt Nam, ngày 18 tháng 03 năm 2021."
+  },
+  {
+    "id": 4,
+    "cite_key": "Khảo sát các phần mềm xếp thời khóa biểu tại các trường đại học Việt Nam",
+    "topic": "Khảo sát các phần mềm xếp thời khóa biểu tại các trường đại học Việt Nam",
+    "ieee_text": "B. X. Huy, P. T. T. Tâm, T. L. P. Thịnh và N. M. Tuấn, \"Áp dụng giải thuật di truyền để sắp xếp và đánh giá thời khóa biểu trong các trường đại học theo học chế tín chỉ ở Việt Nam,\" *Tạp chí Kinh tế và Phát triển*, số 226(II), tr. 79–90, 2016."
+  },
+  {
+    "id": 5,
+    "cite_key": "Ứng dụng chatbot hỗ trợ sinh viên trong nước",
+    "topic": "Ứng dụng chatbot hỗ trợ sinh viên trong nước",
+    "ieee_text": "P. T. T. Hiếu và V. H. Cường, \"Ứng dụng AI chatbot hỗ trợ cố vấn học tập và trả lời câu hỏi của sinh viên trong giáo dục đại học,\" *Tạp chí Tâm lý - Giáo dục*, số 04, tr. 79–81, 2025."
+  },
+  {
+    "id": 6,
+    "cite_key": "Bài toán University Timetabling Problem và tiếp cận CSP",
+    "topic": "Bài toán University Timetabling Problem và tiếp cận CSP",
+    "ieee_text": "A. Schaerf, \"A survey of automated timetabling,\" *Artif. Intell. Rev.*, vol. 13, no. 2, pp. 87–127, Apr. 1999, doi: 10.1023/A:1006576209967."
+  },
+  {
+    "id": 7,
+    "cite_key": "Ứng dụng Large Language Models và Agentic AI trong Academic Advising",
+    "topic": "Ứng dụng Large Language Models và Agentic AI trong Academic Advising",
+    "ieee_text": "E. Kasneci et al., \"ChatGPT for good? On opportunities and challenges of large language models for education,\" *Learn. Individ. Differ.*, vol. 103, Art. no. 102274, Apr. 2023, doi: 10.1016/j.lindif.2023.102274."
+  },
+  {
+    "id": 8,
+    "cite_key": "Cơ sở lý thuyết Constraint Satisfaction Problems - Russell & Norvig",
+    "topic": "Cơ sở lý thuyết Constraint Satisfaction Problems - Russell & Norvig",
+    "ieee_text": "S. Russell and P. Norvig, *Artificial Intelligence: A Modern Approach*, 4th ed. Hoboken, NJ, USA: Pearson, 2020."
+  },
+  {
+    "id": 9,
+    "cite_key": "Kỹ thuật quay lui có cắt tỉa nhánh trong tối ưu hóa tổ hợp",
+    "topic": "Kỹ thuật quay lui có cắt tỉa nhánh trong tối ưu hóa tổ hợp",
+    "ieee_text": "R. Dechter, *Constraint Processing*. San Francisco, CA, USA: Morgan Kaufmann, 2003."
+  },
+  {
+    "id": 10,
+    "cite_key": "Tài liệu kỹ thuật mô hình Gemini và khả năng suy luận đa thể thức",
+    "topic": "Tài liệu kỹ thuật mô hình Gemini và khả năng suy luận đa thể thức",
+    "ieee_text": "Gemini Team, Google, \"Gemini: A Family of Highly Capable Multimodal Models,\" *arXiv preprint arXiv:2312.11805*, Dec. 2023."
+  },
+  {
+    "id": 11,
+    "cite_key": "Cơ chế Function Calling và Tool Use trong LLM",
+    "topic": "Cơ chế Function Calling và Tool Use trong LLM",
+    "ieee_text": "T. Schick et al., \"Toolformer: Language Models Can Teach Themselves to Use Tools,\" in *Adv. Neural Inf. Process. Syst. (NeurIPS)*, vol. 36, Dec. 2023."
+  },
+  {
+    "id": 12,
+    "cite_key": "Bài báo gốc về kiến trúc ReAct: Synergizing Reasoning and Acting in Language Models (Yao et al.)",
+    "topic": "Bài báo gốc về kiến trúc ReAct: Synergizing Reasoning and Acting in Language Models (Yao et al.)",
+    "ieee_text": "S. Yao et al., \"ReAct: Synergizing Reasoning and Acting in Language Models,\" in *Proc. 11th Int. Conf. Learn. Represent. (ICLR)*, Kigali, Rwanda, May 2023."
+  },
+  {
+    "id": 13,
+    "cite_key": "Khảo sát hiệu năng FastAPI và kiến trúc ASGI trong xây dựng Microservices",
+    "topic": "Khảo sát hiệu năng FastAPI và kiến trúc ASGI trong xây dựng Microservices",
+    "ieee_text": "S. Ramírez, \"FastAPI Framework Documentation,\" FastAPI. [Online]. Available: https://fastapi.tiangolo.com/. [Accessed: Nov. 2026]."
+  },
+  {
+    "id": 14,
+    "cite_key": "So sánh cơ sở dữ liệu NoSQL hướng tài liệu và giải pháp dự phòng High-Availability",
+    "topic": "So sánh cơ sở dữ liệu NoSQL hướng tài liệu và giải pháp dự phòng High-Availability",
+    "ieee_text": "M. Kleppmann, *Designing Data-Intensive Applications: The Big Ideas Behind Reliable, Scalable, and Maintainable Systems*. Sebastopol, CA, USA: O'Reilly Media, 2017."
+  },
+{
+    "id": 15,
+    "cite_key": "Quy chế đào tạo đại học theo học chế tín chỉ Học viện Nông nghiệp Việt Nam",
+    "topic": "Quy chế đào tạo đại học theo học chế tín chỉ Học viện Nông nghiệp Việt Nam",
+    "ieee_text": "Học viện Nông nghiệp Việt Nam, \"Quy định đào tạo trình độ đại học theo phương thức tín chỉ của Học viện Nông nghiệp Việt Nam (ban hành kèm theo Quyết định số 2021/QĐ-HVN ngày 29/04/2021 và sửa đổi, bổ sung theo Quyết định số 742/QĐ-HVN ngày 10/02/2022),\" Hà Nội, Việt Nam, 2022."
+  },
+  {
+    "id": 16,
+    "cite_key": "google_genai_sdk",
+    "topic": "google_genai_sdk",
+    "ieee_text": "Google AI for Developers, \"Gemini API & Google Gen AI SDK Documentation,\" Google. [Online]. Available: https://ai.google.dev/gemini-api/docs. [Accessed: Nov. 2026]."
+  },
+  {
+    "id": 17,
+    "cite_key": "carbonell1998use_mmr",
+    "topic": "carbonell1998use_mmr",
+    "ieee_text": "J. Carbonell and J. Goldstein, \"The use of MMR, diversity-based reranking for reordering documents and producing summaries,\" in *Proc. 21st Annu. Int. ACM SIGIR Conf. Res. Dev. Inf. Retr. (SIGIR)*, Melbourne, Australia, Aug. 1998, pp. 335–336, doi: 10.1145/290941.291025."
+  },
+  {
+    "id": 18,
+    "cite_key": "fielding2000rest",
+    "topic": "fielding2000rest",
+    "ieee_text": "R. T. Fielding, \"Architectural Styles and the Design of Network-based Software Architectures,\" Ph.D. dissertation, Dept. Inf. Comput. Sci., Univ. California, Irvine, Irvine, CA, USA, 2000."
+  },
+  {
+    "id": 19,
+    "cite_key": "RFC 6749 The OAuth 2.0 Authorization Framework",
+    "topic": "RFC 6749 The OAuth 2.0 Authorization Framework",
+    "ieee_text": "D. Hardt, \"The OAuth 2.0 Authorization Framework,\" *RFC 6749*, Internet Engineering Task Force (IETF), Oct. 2012, doi: 10.17487/RFC6749."
+  },
+  {
+    "id": 20,
+    "cite_key": "Dense Passage Retrieval for Open-Domain Question Answering",
+    "topic": "Dense Passage Retrieval for Open-Domain Question Answering",
+    "ieee_text": "V. Karpukhin et al., \"Dense Passage Retrieval for Open-Domain Question Answering,\" in *Proc. 2020 Conf. Empir. Methods Nat. Lang. Process. (EMNLP)*, Nov. 2020, pp. 6769–6781, doi: 10.18653/v1/2020.emnlp-main.550."
+  }
+]
