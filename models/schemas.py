@@ -27,6 +27,7 @@ class ExplainScheduleRequest(BaseModel):
 class ChatMessageRequest(BaseModel):
     message: str
     session_id: Optional[str] = "default_session"
+    role: Optional[str] = "student"
 
 
 class ChatResponse(BaseModel):

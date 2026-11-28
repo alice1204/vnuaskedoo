@@ -155,6 +155,7 @@ def handle_chat(request: ChatMessageRequest):
     response_text = chat_agent(
         message=request.message,
         session_id=request.session_id or "default_session",
+        role=request.role or "student",
     )
     return {
         "response": response_text,
@@ -169,6 +170,7 @@ def handle_chat_stream(request: ChatMessageRequest):
         chat_agent_stream(
             message=request.message,
             session_id=request.session_id or "default_session",
+            role=request.role or "student",
         ),
         media_type="text/plain; charset=utf-8",
     )

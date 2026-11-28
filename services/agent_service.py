@@ -13,8 +13,13 @@ from services.knowledge_service import (
 )
 from services.regulation_service import search_regulations
 from services.academic_rules import get_candidate_courses, get_student
-from services.student_service import get_current_student_id
+from services.student_service import get_current_student_id, get_current_teacher_id
 from services.scheduler import create_schedule
+from services.teacher_service import (
+    get_teacher_classes,
+    get_class_grade_details,
+    get_class_grade_stats,
+)
 from services.data_loader import (
     load_grades,
     get_student_grades_summary,
@@ -335,7 +340,7 @@ NGUYÊN TẮC HOẠT ĐỘNG & GIAO TIẾP CÁ NHÂN HÓA:
 - NGÔN TỪ: 100% tiếng Việt tự nhiên. Tuyệt đối KHÔNG viết hoặc để lộ bất kỳ tên biến kỹ thuật tiếng Anh nào (như `tool_get_student_grades`, `calculate_required_final_score`, `in_progress_courses`, `compulsory`...).
 - Trình bày câu trả lời bằng Markdown rõ ràng, dễ đọc, trang trọng và chuẩn mực:
   + KHÔNG sử dụng biểu tượng cảm xúc (emoji/icon như 📊, 🎯, 💡, ⚠️, 📅, 💬, 🤖...) ở đầu các câu, tiêu đề hoặc đề mục.
-  + Dùng BẢNG (Markdown Table) khi liệt kê môn học, bảng điểm hoặc mục tiêu điểm thi.
+  + Dùng BẢNG (Markdown Table) khi liệt kê môn học, bảng điểm hoặc mục tiêu điểm thi; giữ bảng gọn (tối đa 3-4 cột ngắn như `Mã môn`, `Tên môn`, `TC`, `Ghi chú/Lịch`) vì khung chat hiển thị dạng sidebar cạnh màn hình chính.
   + Trích dẫn nguồn quy chế ngắn gọn ở cuối khi tư vấn (ví dụ: [Nguồn: Điều 21 - Quy chế đào tạo Học viện]).
 """
 
@@ -391,17 +396,131 @@ def build_student_context_instruction() -> str:
     except Exception as e:
         return ""
 
-def create_chat_session(model_name: str):
-    tools = [
-        tool_lookup_curriculum,
-        tool_lookup_equivalent_course,
-        tool_search_regulations,
-        tool_generate_schedule,
-        tool_get_student_grades,
-        tool_calculate_target_exam_score,
-        tool_check_academic_warning,
-    ]
-    full_system_instruction = SYSTEM_INSTRUCTION + build_student_context_instruction()
+# Tool 8 (Giảng viên): Lấy danh sách các lớp học phần đang phụ trách
+def tool_get_teacher_classes(teacher_id: Optional[str] = None) -> str:
+    """
+    Lấy danh sách các lớp học phần mà giảng viên đang phụ trách kèm sĩ số, lịch học và phòng học.
+    Args:
+        teacher_id: Mã giảng viên (để trống sẽ tự động lấy giảng viên hiện tại).
+    """
+    try:
+        t_id = teacher_id or get_current_teacher_id()
+        classes = get_teacher_classes(t_id)
+        return json.dumps({
+            "ma_giang_vien": t_id,
+            "tong_so_lop": len(classes),
+            "danh_sach_lop": classes,
+        }, ensure_ascii=False)
+    except Exception as e:
+        return f"Lỗi khi lấy danh sách lớp giảng viên: {str(e)}"
+
+# Tool 9 (Giảng viên): Xem chi tiết tình hình điểm, phổ điểm và sinh viên nguy cơ của một lớp học phần
+def tool_get_class_grade_overview(class_code_or_name: str) -> str:
+    """
+    Tra cứu thống kê phổ điểm, điểm trung bình, tỷ lệ đạt và danh sách sinh viên nguy cơ cấm thi/rớt môn
+    cũng như bảng điểm chi tiết của một lớp học phần.
+    Args:
+        class_code_or_name: Mã lớp học phần (ví dụ 'TH02001_01') hoặc tên môn học (ví dụ 'Cơ sở dữ liệu').
+    """
+    try:
+        t_id = get_current_teacher_id()
+        classes = get_teacher_classes(t_id)
+        q = (class_code_or_name or "").strip().lower()
+        matched_code = None
+        for c in classes:
+            if (
+                q == c["class_code"].lower()
+                or q == c["course_code"].lower()
+                or q in c["course_name"].lower()
+                or c["class_code"].lower() in q
+            ):
+                matched_code = c["class_code"]
+                break
+
+        if not matched_code and classes:
+            matched_code = classes[0]["class_code"]
+
+        if not matched_code:
+            return "Không tìm thấy lớp học phần phù hợp."
+
+        stats = get_class_grade_stats(matched_code)
+        details = get_class_grade_details(matched_code)
+        compact_students = [
+            {
+                "mssv": d.get("student_id"),
+                "ho_ten": d.get("student_name"),
+                "tp1_chuyen_can": d.get("components", {}).get("tp1", {}).get("score"),
+                "tp2_giua_ky": d.get("components", {}).get("tp2", {}).get("score"),
+                "tp3_cuoi_ky": d.get("components", {}).get("tp3", {}).get("score"),
+                "tong_ket_10": d.get("total_score_10"),
+                "diem_chu": d.get("letter_grade"),
+                "trang_thai": d.get("status"),
+            }
+            for d in details
+        ]
+        return json.dumps({
+            "thong_ke_lop": stats,
+            "danh_sach_sinh_vien": compact_students,
+        }, ensure_ascii=False)
+    except Exception as e:
+        return f"Lỗi khi lấy thông tin lớp học phần: {str(e)}"
+
+
+TEACHER_SYSTEM_INSTRUCTION = """
+Bạn là Trợ lý AI Quản lý Lớp học phần dành cho Giảng viên tại Học viện Nông nghiệp Việt Nam (Khoa Công nghệ thông tin).
+Nhiệm vụ của bạn là hỗ trợ Giảng viên theo dõi tình hình giảng dạy, phân tích phổ điểm, nhận diện sinh viên có nguy cơ cấm thi (chuyên cần TP1 < 5.0) hoặc nguy cơ rớt môn (giữa kỳ TP2 < 4.0), và tra cứu quy chế đào tạo Điều 21.
+
+NGUYÊN TẮC HOẠT ĐỘNG:
+- PHONG CÁCH GIAO TIẾP: Chuyên nghiệp, ngắn gọn, súc tích, xưng hô "Thầy/Cô" hoặc "Giảng viên" lịch sự.
+- DỮ LIỆU THỰC TẾ: Luôn sử dụng công cụ `tool_get_teacher_classes`, `tool_get_class_grade_overview` hoặc ngữ cảnh lớp học phần đã nhúng sẵn bên dưới. Tuyệt đối không bịa số liệu sinh viên hay điểm số.
+- Khi giảng viên hỏi về tình hình lớp học phần, hãy trình bày rõ bằng bảng Markdown: Sĩ số, Điểm TB/Tỷ lệ đạt (nếu đã tổng kết), và danh sách sinh viên cần lưu ý kèm đề xuất nhắc nhở.
+- NGÔN TỪ: 100% tiếng Việt tự nhiên, không để lộ tên biến kỹ thuật tiếng Anh, không dùng emoji ở đầu tiêu đề/câu.
+"""
+
+
+def build_teacher_context_instruction() -> str:
+    try:
+        teacher_id = get_current_teacher_id()
+        classes = get_teacher_classes(teacher_id)
+        lines = []
+        for c in classes:
+            stats = get_class_grade_stats(c["class_code"])
+            risks = stats.get("at_risk_students", [])
+            lines.append(
+                f"  * {c['class_code']} - {c['course_name']} (HK: {c['semester']}, Lịch: {c['schedule']}, Phòng: {c['room']}): "
+                f"Sĩ số {c['total_students']} SV, Nguy cơ: {len(risks)} SV"
+            )
+        return (
+            f"\n[HỒ SƠ GIẢNG VIÊN ĐANG ĐĂNG NHẬP]\n"
+            f"- Mã giảng viên: {teacher_id}\n"
+            f"- Các lớp học phần đang phụ trách ({len(classes)} lớp):\n"
+            + ("\n".join(lines) if lines else "  * Chưa có lớp phân công") + "\n"
+        )
+    except Exception:
+        return ""
+
+
+def create_chat_session(model_name: str, role: str = "student"):
+    if role == "teacher":
+        tools = [
+            tool_get_teacher_classes,
+            tool_get_class_grade_overview,
+            tool_search_regulations,
+            tool_lookup_curriculum,
+        ]
+        full_system_instruction = TEACHER_SYSTEM_INSTRUCTION + build_teacher_context_instruction()
+    else:
+        tools = [
+            tool_lookup_curriculum,
+            tool_lookup_equivalent_course,
+            tool_search_regulations,
+            tool_generate_schedule,
+            tool_get_student_grades,
+            tool_calculate_target_exam_score,
+            tool_check_academic_warning,
+        ]
+        full_system_instruction = SYSTEM_INSTRUCTION + build_student_context_instruction()
+
     return client.chats.create(
         model=model_name,
         config=types.GenerateContentConfig(
@@ -413,33 +532,36 @@ def create_chat_session(model_name: str):
 
 
 
-def get_or_create_chat(session_id: str, model_name: Optional[str] = None):
-    if session_id in _SESSIONS:
-        return _SESSIONS[session_id]
+def get_or_create_chat(session_id: str, model_name: Optional[str] = None, role: str = "student"):
+    session_key = f"{session_id}::{role}"
+    if session_key in _SESSIONS:
+        return _SESSIONS[session_key]
 
     target_model = model_name or FALLBACK_MODELS[0]
-    chat = create_chat_session(target_model)
-    _SESSIONS[session_id] = chat
+    chat = create_chat_session(target_model, role=role)
+    _SESSIONS[session_key] = chat
     return chat
 
-def chat_agent(message: str, session_id: str = "default_session") -> str:
+def chat_agent(message: str, session_id: str = "default_session", role: str = "student") -> str:
+    session_key = f"{session_id}::{role}"
     for model_name in FALLBACK_MODELS:
         try:
-            chat = get_or_create_chat(session_id, model_name=model_name)
+            chat = get_or_create_chat(session_id, model_name=model_name, role=role)
             response = chat.send_message(message)
             return response.text
         except Exception as e:
             err_str = str(e)
             if any(k in err_str for k in ["429", "503", "UNAVAILABLE", "RESOURCE_EXHAUSTED"]):
-                _SESSIONS.pop(session_id, None)
+                _SESSIONS.pop(session_key, None)
                 continue
             return f"Lỗi xử lý: {err_str}"
     return "Hệ thống đang tiếp nhận nhiều yêu cầu cùng lúc (Rate limit). Bạn vui lòng đợi khoảng 15 giây và thử lại câu hỏi nhé!"
 
-def chat_agent_stream(message: str, session_id: str = "default_session") -> Generator[str, None, None]:
+def chat_agent_stream(message: str, session_id: str = "default_session", role: str = "student") -> Generator[str, None, None]:
+    session_key = f"{session_id}::{role}"
     for model_name in FALLBACK_MODELS:
         try:
-            chat = get_or_create_chat(session_id, model_name=model_name)
+            chat = get_or_create_chat(session_id, model_name=model_name, role=role)
             response_stream = chat.send_message_stream(message)
             has_yielded = False
             for chunk in response_stream:
@@ -454,7 +576,7 @@ def chat_agent_stream(message: str, session_id: str = "default_session") -> Gene
         except Exception as e:
             err_str = str(e)
             if any(k in err_str for k in ["429", "503", "UNAVAILABLE", "RESOURCE_EXHAUSTED"]):
-                _SESSIONS.pop(session_id, None)
+                _SESSIONS.pop(session_key, None)
                 continue
             yield f"Lỗi xử lý: {err_str}"
             return
