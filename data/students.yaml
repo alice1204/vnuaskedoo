@@ -140,3 +140,1820 @@ students:
       - SN01016
       - TH01025
       - TH01024
+  "680410":
+    name: "Lý Thành Nghĩa"
+    cohort: K68
+    major: "Công nghệ thông tin"
+    current_semester: 3
+    completed:
+      - TH03133
+      - ML01020
+      - ML01009
+      - TH01006
+      - TH01009
+      - TH01024
+      - ML01021
+      - TH01007
+      - TH01023
+      - TH02044
+      - TH02045
+      - TH02001
+    failed:
+      []
+
+  "680950":
+    name: "Huỳnh Hương Phương"
+    cohort: K68
+    major: "Khoa học dữ liệu và Trí tuệ nhân tạo"
+    current_semester: 3
+    completed:
+      - ML01020
+      - ML01009
+      - TH01006
+      - TH01009
+      - TH01024
+      - ML01021
+      - TH01007
+      - TH01023
+      - TH02044
+      - TH02045
+      - TH02001
+    failed:
+      []
+
+  "681140":
+    name: "Dương Quang Nam"
+    cohort: K68
+    major: "Khoa học dữ liệu và Trí tuệ nhân tạo"
+    current_semester: 5
+    completed:
+      - TH03101
+      - ML01009
+      - TH01006
+      - TH01009
+      - TH01024
+      - ML01021
+      - TH01007
+      - TH01023
+      - TH02044
+      - TH02045
+      - TH02001
+      - SN01032
+      - TH02037
+      - TH02046
+      - TH03005
+      - TH02038
+      - SN01033
+      - ML01022
+      - TH02015
+      - TH03106
+      - TH03134
+      - TH03206
+    failed:
+      - ML01020
+
+  "681404":
+    name: "Đặng Đức Quân"
+    cohort: K68
+    major: "Khoa học dữ liệu và Trí tuệ nhân tạo"
+    current_semester: 4
+    completed:
+      - TH02001
+      - ML01020
+      - ML01009
+      - TH01006
+      - TH01009
+      - TH01024
+      - ML01021
+      - TH01007
+      - TH01023
+      - TH02044
+      - TH02045
+      - TH02037
+      - TH02046
+      - TH03005
+      - TH02038
+    failed:
+      - SN01032
+
+  "681536":
+    name: "Lý Thùy Thảo"
+    cohort: K68
+    major: "Công nghệ thông tin"
+    current_semester: 6
+    completed:
+      - TH02001
+      - TH03133
+      - TH03101
+      - ML01020
+      - ML01009
+      - TH01006
+      - TH01009
+      - TH01024
+      - ML01021
+      - TH01007
+      - TH01023
+      - TH02044
+      - TH02045
+      - SN01032
+      - TH02037
+      - TH02046
+      - TH03005
+      - TH02038
+      - SN01033
+      - ML01022
+      - TH02015
+      - TH03134
+      - TH03206
+    failed:
+      - TH03106
+
+  "681655":
+    name: "Hoàng Hương Uyên"
+    cohort: K68
+    major: "Khoa học dữ liệu và Trí tuệ nhân tạo"
+    current_semester: 5
+    completed:
+      - TH03005
+      - TH03133
+      - ML01020
+      - TH01006
+      - TH01009
+      - TH01024
+      - ML01021
+      - TH01007
+      - TH02044
+      - TH02045
+      - TH02001
+      - SN01032
+      - TH02037
+      - TH02046
+      - TH02038
+      - SN01033
+      - ML01022
+      - TH02015
+      - TH03106
+      - TH03134
+      - TH03206
+    failed:
+      - ML01009
+      - TH01023
+
+  "681797":
+    name: "Lê Thành An"
+    cohort: K68
+    major: "Khoa học dữ liệu và Trí tuệ nhân tạo"
+    current_semester: 6
+    completed:
+      - TH03133
+      - ML01020
+      - ML01009
+      - TH01006
+      - TH01009
+      - TH01024
+      - ML01021
+      - TH01007
+      - TH01023
+      - TH02044
+      - TH02045
+      - SN01032
+      - TH02037
+      - TH02046
+      - TH03005
+      - TH02038
+      - SN01033
+      - ML01022
+      - TH02015
+      - TH03106
+      - TH03134
+      - TH03206
+    failed:
+      - TH02001
+      - TH03101
+
+  "681833":
+    name: "Hoàng Hữu Bình"
+    cohort: K68
+    major: "Công nghệ thông tin"
+    current_semester: 4
+    completed:
+      - TH03101
+      - ML01020
+      - ML01009
+      - TH01006
+      - TH01009
+      - TH01024
+      - TH01007
+      - TH01023
+      - TH02045
+      - TH02001
+      - SN01032
+      - TH02046
+      - TH02038
+    failed:
+      - ML01021
+      - TH02044
+
+  "681877":
+    name: "Dương Tiến Quân"
+    cohort: K68
+    major: "Công nghệ thông tin"
+    current_semester: 4
+    completed:
+      - TH02001
+      - TH02037
+      - TH03101
+      - ML01020
+      - ML01009
+      - TH01006
+      - TH01009
+      - TH01024
+      - ML01021
+      - TH01007
+      - TH01023
+      - TH02044
+      - TH02045
+      - SN01032
+      - TH02046
+      - TH03005
+      - TH02038
+    failed:
+      []
+
+  "682104":
+    name: "Phạm Thùy Hiền"
+    cohort: K68
+    major: "Khoa học dữ liệu và Trí tuệ nhân tạo"
+    current_semester: 5
+    completed:
+      - TH03101
+      - ML01020
+      - ML01009
+      - TH01006
+      - TH01009
+      - TH01024
+      - ML01021
+      - TH01007
+      - TH01023
+      - TH02044
+      - TH02045
+      - SN01032
+      - TH02037
+      - TH02046
+      - TH03005
+      - TH02038
+      - SN01033
+      - ML01022
+      - TH03106
+      - TH03206
+    failed:
+      - TH02001
+      - TH02015
+      - TH03134
+
+  "682267":
+    name: "Dương Lan Hoa"
+    cohort: K68
+    major: "Công nghệ thông tin"
+    current_semester: 6
+    completed:
+      - ML01020
+      - ML01009
+      - TH01006
+      - TH01009
+      - TH01024
+      - ML01021
+      - TH01007
+      - TH02044
+      - TH02045
+      - SN01032
+      - TH02037
+      - TH02046
+      - TH02038
+      - SN01033
+      - ML01022
+      - TH02015
+      - TH03106
+      - TH03134
+      - TH03206
+    failed:
+      - TH02001
+      - TH01023
+
+  "682287":
+    name: "Lý Đức Cường"
+    cohort: K68
+    major: "Công nghệ thông tin"
+    current_semester: 3
+    completed:
+      - TH02001
+      - TH03005
+      - ML01020
+      - ML01009
+      - TH01006
+      - TH01009
+      - TH01024
+      - ML01021
+      - TH01007
+      - TH01023
+      - TH02044
+      - TH02045
+    failed:
+      []
+
+  "682505":
+    name: "Bùi Hữu Thịnh"
+    cohort: K68
+    major: "Khoa học dữ liệu và Trí tuệ nhân tạo"
+    current_semester: 3
+    completed:
+      - TH02037
+      - ML01020
+      - ML01009
+      - TH01006
+      - TH01009
+      - TH01024
+      - ML01021
+      - TH01007
+      - TH01023
+      - TH02044
+      - TH02045
+    failed:
+      - TH02001
+
+  "682622":
+    name: "Phạm Tiến Quân"
+    cohort: K68
+    major: "Công nghệ thông tin"
+    current_semester: 4
+    completed:
+      - TH03133
+      - ML01020
+      - ML01009
+      - TH01006
+      - TH01009
+      - TH01024
+      - ML01021
+      - TH01007
+      - TH01023
+      - TH02044
+      - TH02045
+      - TH02001
+      - SN01032
+      - TH02037
+      - TH02046
+      - TH03005
+      - TH02038
+    failed:
+      []
+
+  "682678":
+    name: "Nguyễn Thành Mạnh"
+    cohort: K68
+    major: "Công nghệ thông tin"
+    current_semester: 3
+    completed:
+      - TH03005
+      - ML01020
+      - ML01009
+      - TH01006
+      - TH01009
+      - TH01024
+      - ML01021
+      - TH01007
+      - TH01023
+      - TH02044
+      - TH02045
+      - TH02001
+    failed:
+      []
+
+  "683457":
+    name: "Huỳnh Hương Linh"
+    cohort: K68
+    major: "Khoa học dữ liệu và Trí tuệ nhân tạo"
+    current_semester: 6
+    completed:
+      - TH03005
+      - ML01020
+      - ML01009
+      - TH01006
+      - TH01009
+      - TH01024
+      - ML01021
+      - TH01007
+      - TH01023
+      - TH02044
+      - TH02045
+      - TH02001
+      - SN01032
+      - TH02037
+      - TH02046
+      - TH02038
+      - SN01033
+      - ML01022
+      - TH02015
+      - TH03106
+      - TH03134
+      - TH03206
+    failed:
+      []
+
+  "683528":
+    name: "Vũ Trọng Nghĩa"
+    cohort: K68
+    major: "Công nghệ thông tin"
+    current_semester: 6
+    completed:
+      - ML01020
+      - ML01009
+      - TH01006
+      - TH01009
+      - TH01024
+      - ML01021
+      - TH01007
+      - TH01023
+      - TH02044
+      - TH02045
+      - TH02001
+      - SN01032
+      - TH02037
+      - TH02046
+      - TH03005
+      - TH02038
+      - SN01033
+      - ML01022
+      - TH02015
+      - TH03106
+      - TH03134
+      - TH03206
+    failed:
+      []
+
+  "683734":
+    name: "Dương Hương Hương"
+    cohort: K68
+    major: "Công nghệ thông tin"
+    current_semester: 4
+    completed:
+      - ML01020
+      - ML01009
+      - TH01006
+      - TH01024
+      - ML01021
+      - TH01007
+      - TH01023
+      - TH02044
+      - TH02045
+      - TH02001
+      - SN01032
+      - TH02037
+      - TH02046
+      - TH03005
+      - TH02038
+    failed:
+      - TH03133
+      - TH01009
+
+  "683753":
+    name: "Vũ Đức Hùng"
+    cohort: K68
+    major: "Công nghệ thông tin"
+    current_semester: 4
+    completed:
+      - TH02037
+      - TH03133
+      - ML01020
+      - ML01009
+      - TH01006
+      - TH01009
+      - TH01024
+      - ML01021
+      - TH01007
+      - TH01023
+      - TH02044
+      - TH02045
+      - TH02001
+      - SN01032
+      - TH02046
+      - TH03005
+      - TH02038
+    failed:
+      []
+
+  "683812":
+    name: "Trần Thu Vi"
+    cohort: K68
+    major: "Công nghệ thông tin"
+    current_semester: 4
+    completed:
+      - TH03005
+      - ML01020
+      - ML01009
+      - TH01006
+      - TH01009
+      - TH01024
+      - ML01021
+      - TH01007
+      - TH01023
+      - TH02044
+      - TH02045
+      - TH02001
+      - SN01032
+      - TH02037
+      - TH02038
+    failed:
+      - TH02046
+
+  "684809":
+    name: "Huỳnh Thùy Dung"
+    cohort: K68
+    major: "Công nghệ thông tin"
+    current_semester: 5
+    completed:
+      - TH02001
+      - ML01020
+      - ML01009
+      - TH01006
+      - TH01009
+      - TH01024
+      - ML01021
+      - TH01007
+      - TH01023
+      - TH02044
+      - TH02045
+      - SN01032
+      - TH02037
+      - TH02046
+      - TH03005
+      - TH02038
+      - SN01033
+      - ML01022
+      - TH02015
+      - TH03106
+      - TH03134
+      - TH03206
+    failed:
+      []
+
+  "684890":
+    name: "Hoàng Anh Khoa"
+    cohort: K68
+    major: "Công nghệ thông tin"
+    current_semester: 6
+    completed:
+      - TH02037
+      - TH03101
+      - ML01020
+      - ML01009
+      - TH01006
+      - TH01024
+      - ML01021
+      - TH01007
+      - TH01023
+      - TH02044
+      - TH02045
+      - TH02001
+      - SN01032
+      - TH02046
+      - TH03005
+      - TH02038
+      - SN01033
+      - ML01022
+      - TH02015
+      - TH03134
+      - TH03206
+    failed:
+      - TH01009
+      - TH03106
+
+  "685169":
+    name: "Hồ Minh Bình"
+    cohort: K68
+    major: "Công nghệ thông tin"
+    current_semester: 5
+    completed:
+      - TH02037
+      - TH03101
+      - ML01020
+      - ML01009
+      - TH01006
+      - TH01024
+      - ML01021
+      - TH01007
+      - TH01023
+      - TH02044
+      - TH02045
+      - TH02001
+      - SN01032
+      - TH02046
+      - TH03005
+      - TH02038
+      - SN01033
+      - ML01022
+      - TH02015
+      - TH03106
+      - TH03134
+      - TH03206
+    failed:
+      - TH01009
+
+  "685314":
+    name: "Bùi Mai Phương"
+    cohort: K68
+    major: "Khoa học dữ liệu và Trí tuệ nhân tạo"
+    current_semester: 3
+    completed:
+      - TH02037
+      - TH03101
+      - ML01020
+      - ML01009
+      - TH01006
+      - TH01009
+      - TH01024
+      - ML01021
+      - TH01007
+      - TH01023
+      - TH02044
+      - TH02045
+      - TH02001
+    failed:
+      []
+
+  "685882":
+    name: "Hoàng Tiến Việt"
+    cohort: K68
+    major: "Khoa học dữ liệu và Trí tuệ nhân tạo"
+    current_semester: 4
+    completed:
+      - ML01020
+      - ML01009
+      - TH01006
+      - TH01009
+      - TH01024
+      - TH01007
+      - TH02044
+      - TH02045
+      - TH02001
+      - SN01032
+      - TH02037
+      - TH02046
+      - TH03005
+      - TH02038
+    failed:
+      - ML01021
+      - TH01023
+
+  "686066":
+    name: "Đặng Thanh Mai"
+    cohort: K68
+    major: "Công nghệ thông tin"
+    current_semester: 4
+    completed:
+      - TH02001
+      - TH03005
+      - ML01020
+      - ML01009
+      - TH01006
+      - TH01009
+      - TH01024
+      - ML01021
+      - TH01007
+      - TH01023
+      - TH02044
+      - TH02045
+      - SN01032
+      - TH02037
+      - TH02046
+      - TH02038
+    failed:
+      []
+
+  "686202":
+    name: "Nguyễn Tiến An"
+    cohort: K68
+    major: "Công nghệ thông tin"
+    current_semester: 6
+    completed:
+      - TH02001
+      - TH02037
+      - TH03005
+      - TH03101
+      - ML01020
+      - ML01009
+      - TH01006
+      - TH01009
+      - TH01024
+      - ML01021
+      - TH01007
+      - TH01023
+      - TH02044
+      - TH02045
+      - SN01032
+      - TH02046
+      - TH02038
+      - SN01033
+      - ML01022
+      - TH02015
+      - TH03106
+      - TH03134
+      - TH03206
+    failed:
+      []
+
+  "686225":
+    name: "Bùi Hương Hương"
+    cohort: K68
+    major: "Công nghệ thông tin"
+    current_semester: 4
+    completed:
+      - TH03101
+      - ML01020
+      - ML01009
+      - TH01006
+      - TH01009
+      - TH01024
+      - TH01007
+      - TH01023
+      - TH02044
+      - TH02045
+      - TH02001
+      - SN01032
+      - TH02037
+      - TH02046
+      - TH02038
+    failed:
+      - ML01021
+
+  "686305":
+    name: "Đỗ Xuân Long"
+    cohort: K68
+    major: "Khoa học dữ liệu và Trí tuệ nhân tạo"
+    current_semester: 6
+    completed:
+      - ML01020
+      - ML01009
+      - TH01006
+      - TH01009
+      - TH01024
+      - ML01021
+      - TH01007
+      - TH01023
+      - TH02044
+      - TH02045
+      - TH02001
+      - SN01032
+      - TH02037
+      - TH02038
+      - SN01033
+      - ML01022
+      - TH02015
+      - TH03106
+      - TH03134
+      - TH03206
+    failed:
+      - TH02046
+      - TH03005
+
+  "686925":
+    name: "Đặng Thu Trang"
+    cohort: K68
+    major: "Khoa học dữ liệu và Trí tuệ nhân tạo"
+    current_semester: 6
+    completed:
+      - TH03101
+      - ML01020
+      - ML01009
+      - TH01006
+      - TH01009
+      - TH01024
+      - ML01021
+      - TH01007
+      - TH01023
+      - TH02044
+      - TH02045
+      - TH02001
+      - SN01032
+      - TH02037
+      - TH02046
+      - TH03005
+      - TH02038
+      - SN01033
+      - ML01022
+      - TH02015
+      - TH03106
+      - TH03134
+      - TH03206
+    failed:
+      []
+
+  "688318":
+    name: "Nguyễn Xuân Thắng"
+    cohort: K68
+    major: "Công nghệ thông tin"
+    current_semester: 5
+    completed:
+      - TH03101
+      - ML01020
+      - ML01009
+      - TH01006
+      - TH01009
+      - TH01024
+      - ML01021
+      - TH01007
+      - TH01023
+      - TH02044
+      - TH02045
+      - SN01032
+      - TH02037
+      - TH02046
+      - TH03005
+      - TH02038
+      - SN01033
+      - ML01022
+      - TH02015
+      - TH03106
+      - TH03134
+      - TH03206
+    failed:
+      []
+
+  "688752":
+    name: "Ngô Đức Toàn"
+    cohort: K68
+    major: "Công nghệ thông tin"
+    current_semester: 3
+    completed:
+      - TH02037
+      - ML01020
+      - ML01009
+      - TH01006
+      - TH01009
+      - TH01024
+      - ML01021
+      - TH01007
+      - TH01023
+      - TH02044
+      - TH02045
+      - TH02001
+    failed:
+      []
+
+  "688929":
+    name: "Bùi Hương Uyên"
+    cohort: K68
+    major: "Công nghệ thông tin"
+    current_semester: 4
+    completed:
+      - ML01020
+      - ML01009
+      - TH01006
+      - TH01009
+      - TH01024
+      - ML01021
+      - TH01007
+      - TH01023
+      - TH02044
+      - TH02045
+      - TH02001
+      - SN01032
+      - TH02037
+      - TH02046
+      - TH02038
+    failed:
+      []
+
+  "688936":
+    name: "Đặng Minh Tuấn"
+    cohort: K68
+    major: "Công nghệ thông tin"
+    current_semester: 4
+    completed:
+      - TH02037
+      - TH03005
+      - TH03101
+      - ML01020
+      - ML01009
+      - TH01006
+      - TH01009
+      - TH01024
+      - TH01007
+      - TH02044
+      - TH02045
+      - TH02001
+      - SN01032
+      - TH02046
+      - TH02038
+    failed:
+      - ML01021
+      - TH01023
+
+  "689045":
+    name: "Lý Văn Việt"
+    cohort: K68
+    major: "Công nghệ thông tin"
+    current_semester: 4
+    completed:
+      - TH02001
+      - TH03133
+      - ML01020
+      - TH01009
+      - TH01024
+      - ML01021
+      - TH01007
+      - TH01023
+      - TH02044
+      - TH02045
+      - SN01032
+      - TH02037
+      - TH02046
+      - TH03005
+      - TH02038
+    failed:
+      - ML01009
+      - TH01006
+
+  "689196":
+    name: "Lý Trọng Cường"
+    cohort: K68
+    major: "Công nghệ thông tin"
+    current_semester: 3
+    completed:
+      - TH03133
+      - TH03101
+      - ML01020
+      - ML01009
+      - TH01006
+      - TH01009
+      - TH01024
+      - ML01021
+      - TH01007
+      - TH01023
+      - TH02044
+      - TH02045
+      - TH02001
+    failed:
+      []
+
+  "689198":
+    name: "Hoàng Thị Dung"
+    cohort: K68
+    major: "Khoa học dữ liệu và Trí tuệ nhân tạo"
+    current_semester: 5
+    completed:
+      - TH02037
+      - TH03005
+      - ML01020
+      - ML01009
+      - TH01006
+      - TH01009
+      - TH01024
+      - ML01021
+      - TH01007
+      - TH01023
+      - TH02044
+      - TH02001
+      - SN01032
+      - TH02046
+      - TH02038
+      - SN01033
+      - ML01022
+      - TH02015
+      - TH03106
+      - TH03134
+      - TH03206
+    failed:
+      - TH02045
+
+  "689296":
+    name: "Trần Xuân Khoa"
+    cohort: K68
+    major: "Công nghệ thông tin"
+    current_semester: 6
+    completed:
+      - ML01020
+      - ML01009
+      - TH01006
+      - TH01009
+      - TH01024
+      - ML01021
+      - TH01007
+      - TH01023
+      - TH02044
+      - TH02045
+      - TH02001
+      - SN01032
+      - TH02046
+      - TH03005
+      - TH02038
+      - SN01033
+      - ML01022
+      - TH02015
+      - TH03106
+      - TH03134
+      - TH03206
+    failed:
+      - TH02037
+
+  "689675":
+    name: "Hồ Quang Khoa"
+    cohort: K68
+    major: "Công nghệ thông tin"
+    current_semester: 3
+    completed:
+      - ML01020
+      - ML01009
+      - TH01006
+      - TH01009
+      - TH01024
+      - ML01021
+      - TH01007
+      - TH01023
+      - TH02044
+      - TH02045
+      - TH02001
+    failed:
+      []
+
+  "689814":
+    name: "Lê Văn Dũng"
+    cohort: K68
+    major: "Khoa học dữ liệu và Trí tuệ nhân tạo"
+    current_semester: 6
+    completed:
+      - TH03005
+      - TH03133
+      - TH03101
+      - ML01020
+      - ML01009
+      - TH01006
+      - TH01009
+      - TH01024
+      - ML01021
+      - TH01007
+      - TH01023
+      - TH02044
+      - TH02045
+      - TH02001
+      - SN01032
+      - TH02037
+      - TH02046
+      - ML01022
+      - TH02015
+      - TH03106
+      - TH03134
+      - TH03206
+    failed:
+      - TH02038
+      - SN01033
+
+  "690054":
+    name: "Đặng Văn Toàn"
+    cohort: K69
+    major: "Công nghệ thông tin"
+    current_semester: 3
+    completed:
+      - TH02037
+      - TH03101
+      - ML01009
+      - TH01006
+      - TH01009
+      - TH01024
+      - ML01021
+      - TH01007
+      - TH01023
+      - TH02045
+      - TH02001
+    failed:
+      - ML01020
+      - TH02044
+
+  "690107":
+    name: "Trần Thị Mai"
+    cohort: K69
+    major: "Khoa học dữ liệu và Trí tuệ nhân tạo"
+    current_semester: 2
+    completed:
+      - ML01020
+      - ML01009
+      - TH01006
+      - TH01009
+      - TH01024
+    failed:
+      - TH02001
+
+  "690521":
+    name: "Huỳnh Thanh Anh"
+    cohort: K69
+    major: "Khoa học dữ liệu và Trí tuệ nhân tạo"
+    current_semester: 3
+    completed:
+      - TH02001
+      - TH02037
+      - ML01020
+      - ML01009
+      - TH01006
+      - TH01009
+      - TH01024
+      - ML01021
+      - TH01007
+      - TH01023
+      - TH02044
+      - TH02045
+    failed:
+      []
+
+  "690712":
+    name: "Trần Thu Ngân"
+    cohort: K69
+    major: "Khoa học dữ liệu và Trí tuệ nhân tạo"
+    current_semester: 2
+    completed:
+      - TH02037
+      - TH03005
+      - ML01020
+      - ML01009
+      - TH01006
+      - TH01009
+      - TH01024
+    failed:
+      - TH03133
+
+  "691134":
+    name: "Đặng Hữu Khôi"
+    cohort: K69
+    major: "Khoa học dữ liệu và Trí tuệ nhân tạo"
+    current_semester: 4
+    completed:
+      - TH02037
+      - TH03133
+      - ML01020
+      - ML01009
+      - TH01006
+      - TH01009
+      - TH01024
+      - ML01021
+      - TH01007
+      - TH01023
+      - TH02044
+      - TH02045
+      - SN01032
+      - TH02046
+      - TH03005
+      - TH02038
+    failed:
+      []
+
+  "691170":
+    name: "Dương Xuân Bình"
+    cohort: K69
+    major: "Khoa học dữ liệu và Trí tuệ nhân tạo"
+    current_semester: 3
+    completed:
+      - ML01020
+      - ML01009
+      - TH01006
+      - TH01009
+      - TH01024
+      - ML01021
+      - TH01007
+      - TH01023
+      - TH02044
+      - TH02045
+    failed:
+      - TH02001
+
+  "691308":
+    name: "Bùi Ngọc Hương"
+    cohort: K69
+    major: "Khoa học dữ liệu và Trí tuệ nhân tạo"
+    current_semester: 4
+    completed:
+      - TH03005
+      - ML01020
+      - ML01009
+      - TH01006
+      - TH01009
+      - TH01024
+      - ML01021
+      - TH01007
+      - TH01023
+      - TH02044
+      - TH02045
+      - TH02001
+      - SN01032
+      - TH02037
+      - TH02046
+      - TH02038
+    failed:
+      []
+
+  "691490":
+    name: "Hồ Thùy Nga"
+    cohort: K69
+    major: "Khoa học dữ liệu và Trí tuệ nhân tạo"
+    current_semester: 1
+    completed:
+      - TH02001
+      - TH02037
+      - TH03005
+    failed:
+      []
+
+  "691675":
+    name: "Phạm Minh Mạnh"
+    cohort: K69
+    major: "Công nghệ thông tin"
+    current_semester: 1
+    completed:
+      []
+    failed:
+      - TH03005
+
+  "692288":
+    name: "Trần Hương Ngân"
+    cohort: K69
+    major: "Khoa học dữ liệu và Trí tuệ nhân tạo"
+    current_semester: 4
+    completed:
+      - TH02037
+      - ML01020
+      - ML01009
+      - TH01006
+      - TH01009
+      - TH01024
+      - ML01021
+      - TH01023
+      - TH02044
+      - TH02045
+      - TH02001
+      - TH02046
+      - TH03005
+      - TH02038
+    failed:
+      - TH03133
+      - TH03101
+      - TH01007
+      - SN01032
+
+  "692341":
+    name: "Hồ Lan Thảo"
+    cohort: K69
+    major: "Khoa học dữ liệu và Trí tuệ nhân tạo"
+    current_semester: 3
+    completed:
+      - TH02001
+      - TH02037
+      - TH03133
+      - ML01020
+      - ML01009
+      - TH01009
+      - TH01024
+      - ML01021
+      - TH01007
+      - TH01023
+      - TH02044
+      - TH02045
+    failed:
+      - TH01006
+
+  "692592":
+    name: "Hoàng Thu Phương"
+    cohort: K69
+    major: "Khoa học dữ liệu và Trí tuệ nhân tạo"
+    current_semester: 1
+    completed:
+      - TH02037
+    failed:
+      []
+
+  "692647":
+    name: "Đỗ Ngọc Lan"
+    cohort: K69
+    major: "Công nghệ thông tin"
+    current_semester: 3
+    completed:
+      - ML01020
+      - ML01009
+      - TH01006
+      - TH01009
+      - TH01024
+      - ML01021
+      - TH01007
+      - TH01023
+      - TH02044
+      - TH02045
+      - TH02001
+    failed:
+      []
+
+  "693433":
+    name: "Nguyễn Minh Bình"
+    cohort: K69
+    major: "Công nghệ thông tin"
+    current_semester: 2
+    completed:
+      - TH03133
+      - ML01009
+      - TH01006
+      - TH01009
+      - TH01024
+    failed:
+      - ML01020
+
+  "693484":
+    name: "Nguyễn Hữu Nghĩa"
+    cohort: K69
+    major: "Khoa học dữ liệu và Trí tuệ nhân tạo"
+    current_semester: 2
+    completed:
+      - TH02037
+      - ML01020
+      - ML01009
+      - TH01006
+      - TH01009
+      - TH01024
+    failed:
+      []
+
+  "693612":
+    name: "Nguyễn Lan Mai"
+    cohort: K69
+    major: "Khoa học dữ liệu và Trí tuệ nhân tạo"
+    current_semester: 4
+    completed:
+      - TH03005
+      - TH03101
+      - ML01020
+      - ML01009
+      - TH01006
+      - TH01009
+      - TH01024
+      - ML01021
+      - TH01007
+      - TH01023
+      - TH02044
+      - TH02045
+      - TH02001
+      - SN01032
+      - TH02037
+      - TH02046
+      - TH02038
+    failed:
+      []
+
+  "694013":
+    name: "Nguyễn Thùy Uyên"
+    cohort: K69
+    major: "Công nghệ thông tin"
+    current_semester: 1
+    completed:
+      - TH02001
+      - TH02037
+      - TH03101
+    failed:
+      []
+
+  "694387":
+    name: "Trần Lan Yến"
+    cohort: K69
+    major: "Khoa học dữ liệu và Trí tuệ nhân tạo"
+    current_semester: 3
+    completed:
+      - TH03133
+      - ML01020
+      - ML01009
+      - TH01006
+      - TH01009
+      - TH01024
+      - ML01021
+      - TH01007
+      - TH01023
+      - TH02044
+      - TH02045
+      - TH02001
+    failed:
+      []
+
+  "694553":
+    name: "Nguyễn Hữu Thắng"
+    cohort: K69
+    major: "Công nghệ thông tin"
+    current_semester: 2
+    completed:
+      - ML01020
+      - ML01009
+      - TH01006
+      - TH01009
+      - TH01024
+    failed:
+      []
+
+  "694555":
+    name: "Lê Thanh Nhung"
+    cohort: K69
+    major: "Công nghệ thông tin"
+    current_semester: 2
+    completed:
+      - TH02001
+      - TH02037
+      - ML01020
+      - ML01009
+      - TH01006
+      - TH01009
+      - TH01024
+    failed:
+      []
+
+  "695039":
+    name: "Lý Thùy Mai"
+    cohort: K69
+    major: "Công nghệ thông tin"
+    current_semester: 2
+    completed:
+      - ML01020
+      - ML01009
+      - TH01006
+      - TH01024
+    failed:
+      - TH03005
+      - TH01009
+
+  "695574":
+    name: "Trần Quang Hải"
+    cohort: K69
+    major: "Khoa học dữ liệu và Trí tuệ nhân tạo"
+    current_semester: 3
+    completed:
+      - TH02001
+      - TH03101
+      - ML01020
+      - ML01009
+      - TH01006
+      - TH01009
+      - TH01024
+      - ML01021
+      - TH01007
+      - TH01023
+      - TH02044
+      - TH02045
+    failed:
+      - TH03005
+
+  "695926":
+    name: "Hồ Thành Đạt"
+    cohort: K69
+    major: "Khoa học dữ liệu và Trí tuệ nhân tạo"
+    current_semester: 1
+    completed:
+      - TH02001
+    failed:
+      []
+
+  "695931":
+    name: "Trần Thùy Nga"
+    cohort: K69
+    major: "Công nghệ thông tin"
+    current_semester: 4
+    completed:
+      - TH02001
+      - TH02037
+      - TH03005
+      - TH03101
+      - ML01020
+      - ML01009
+      - TH01006
+      - TH01009
+      - TH01024
+      - ML01021
+      - TH01007
+      - TH01023
+      - TH02044
+      - TH02045
+      - SN01032
+      - TH02046
+      - TH02038
+    failed:
+      []
+
+  "695978":
+    name: "Lê Quang Dũng"
+    cohort: K69
+    major: "Công nghệ thông tin"
+    current_semester: 3
+    completed:
+      - ML01020
+      - TH01006
+      - TH01009
+      - TH01024
+      - ML01021
+      - TH01007
+      - TH01023
+      - TH02044
+      - TH02045
+      - TH02001
+    failed:
+      - TH03133
+      - ML01009
+
+  "696217":
+    name: "Đỗ Tiến An"
+    cohort: K69
+    major: "Khoa học dữ liệu và Trí tuệ nhân tạo"
+    current_semester: 4
+    completed:
+      - TH02001
+      - TH02037
+      - TH03101
+      - ML01020
+      - ML01009
+      - TH01006
+      - TH01024
+      - ML01021
+      - TH01007
+      - TH01023
+      - TH02044
+      - TH02045
+      - SN01032
+      - TH02046
+      - TH03005
+      - TH02038
+    failed:
+      - TH01009
+
+  "696483":
+    name: "Phạm Anh Nam"
+    cohort: K69
+    major: "Khoa học dữ liệu và Trí tuệ nhân tạo"
+    current_semester: 4
+    completed:
+      - TH03005
+      - TH03133
+      - ML01020
+      - ML01009
+      - TH01006
+      - TH01009
+      - TH01024
+      - TH01007
+      - TH02044
+      - TH02045
+      - SN01032
+      - TH02037
+      - TH02046
+      - TH02038
+    failed:
+      - ML01021
+      - TH01023
+
+  "698006":
+    name: "Nguyễn Ngọc Nga"
+    cohort: K69
+    major: "Khoa học dữ liệu và Trí tuệ nhân tạo"
+    current_semester: 2
+    completed:
+      - ML01020
+      - ML01009
+      - TH01006
+      - TH01009
+      - TH01024
+    failed:
+      - TH02001
+      - TH03005
+
+  "698202":
+    name: "Đỗ Thành Nam"
+    cohort: K69
+    major: "Khoa học dữ liệu và Trí tuệ nhân tạo"
+    current_semester: 1
+    completed:
+      - TH03005
+      - TH03133
+      - TH03101
+    failed:
+      []
+
+  "698670":
+    name: "Phạm Mai Nhung"
+    cohort: K69
+    major: "Công nghệ thông tin"
+    current_semester: 2
+    completed:
+      - TH02001
+      - ML01020
+      - ML01009
+      - TH01006
+      - TH01009
+      - TH01024
+    failed:
+      []
+
+  "698786":
+    name: "Vũ Xuân Hùng"
+    cohort: K69
+    major: "Khoa học dữ liệu và Trí tuệ nhân tạo"
+    current_semester: 4
+    completed:
+      - TH02001
+      - ML01020
+      - ML01009
+      - TH01006
+      - TH01009
+      - TH01024
+      - ML01021
+      - TH01007
+      - TH01023
+      - TH02044
+      - TH02045
+      - SN01032
+      - TH02037
+      - TH02046
+      - TH03005
+      - TH02038
+    failed:
+      []
+
+  "699008":
+    name: "Nguyễn Trọng Đạt"
+    cohort: K69
+    major: "Khoa học dữ liệu và Trí tuệ nhân tạo"
+    current_semester: 3
+    completed:
+      - ML01020
+      - ML01009
+      - TH01006
+      - TH01009
+      - TH01024
+      - ML01021
+      - TH01007
+      - TH01023
+      - TH02044
+      - TH02045
+      - TH02001
+    failed:
+      - TH03101
+
+  "699065":
+    name: "Vũ Anh Thắng"
+    cohort: K69
+    major: "Công nghệ thông tin"
+    current_semester: 2
+    completed:
+      - TH03005
+      - ML01020
+      - ML01009
+      - TH01006
+      - TH01009
+      - TH01024
+    failed:
+      - TH03101
+
+  "699126":
+    name: "Hồ Thu Nhung"
+    cohort: K69
+    major: "Khoa học dữ liệu và Trí tuệ nhân tạo"
+    current_semester: 4
+    completed:
+      - TH02037
+      - TH03133
+      - ML01020
+      - ML01009
+      - TH01006
+      - TH01009
+      - TH01024
+      - ML01021
+      - TH01007
+      - TH01023
+      - TH02044
+      - TH02045
+      - TH02001
+      - TH02046
+      - TH03005
+      - TH02038
+    failed:
+      - SN01032
+
+  "699561":
+    name: "Hoàng Thành Mạnh"
+    cohort: K69
+    major: "Công nghệ thông tin"
+    current_semester: 2
+    completed:
+      - TH02001
+      - TH03005
+      - TH03133
+      - ML01020
+      - ML01009
+      - TH01006
+      - TH01009
+      - TH01024
+    failed:
+      []
+
+  "699578":
+    name: "Huỳnh Thùy Thảo"
+    cohort: K69
+    major: "Khoa học dữ liệu và Trí tuệ nhân tạo"
+    current_semester: 4
+    completed:
+      - TH02001
+      - TH03005
+      - TH03133
+      - ML01020
+      - ML01009
+      - TH01006
+      - TH01009
+      - TH01024
+      - ML01021
+      - TH01007
+      - TH01023
+      - TH02044
+      - TH02045
+      - SN01032
+      - TH02037
+      - TH02046
+      - TH02038
+    failed:
+      []
+
+  "699655":
+    name: "Hoàng Thu Linh"
+    cohort: K69
+    major: "Khoa học dữ liệu và Trí tuệ nhân tạo"
+    current_semester: 4
+    completed:
+      - TH02001
+      - TH03101
+      - ML01020
+      - ML01009
+      - TH01006
+      - TH01009
+      - TH01024
+      - ML01021
+      - TH01007
+      - TH01023
+      - TH02044
+      - TH02045
+      - SN01032
+      - TH02046
+      - TH02038
+    failed:
+      - TH03005
+
+  "699764":
+    name: "Huỳnh Hữu Khoa"
+    cohort: K69
+    major: "Công nghệ thông tin"
+    current_semester: 3
+    completed:
+      - TH03133
+      - ML01020
+      - ML01009
+      - TH01006
+      - TH01009
+      - TH01024
+      - ML01021
+      - TH01007
+      - TH01023
+      - TH02044
+      - TH02045
+      - TH02001
+    failed:
+      []
+
+  "699772":
+    name: "Vũ Đức Bình"
+    cohort: K69
+    major: "Khoa học dữ liệu và Trí tuệ nhân tạo"
+    current_semester: 3
+    completed:
+      - TH02001
+      - TH03133
+      - TH03101
+      - ML01020
+      - ML01009
+      - TH01006
+      - TH01009
+      - TH01024
+      - ML01021
+      - TH01007
+      - TH01023
+      - TH02044
+      - TH02045
+    failed:
+      []
+
+  "699892":
+    name: "Hoàng Thu Nga"
+    cohort: K69
+    major: "Công nghệ thông tin"
+    current_semester: 2
+    completed:
+      - TH03101
+      - ML01020
+      - ML01009
+      - TH01006
+      - TH01009
+      - TH01024
+    failed:
+      []
+
