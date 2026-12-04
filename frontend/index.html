@@ -25,45 +25,43 @@
             </div>
 
             <div class="topbar-right">
-                <div class="role-switcher" role="group" aria-label="Chuyển đổi vai trò">
-                    <button id="role-btn-student" class="role-btn active" type="button" data-role="student">
-                        Sinh viên
-                    </button>
-                    <button id="role-btn-teacher" class="role-btn" type="button" data-role="teacher">
-                        Giảng viên
-                    </button>
+                <div class="user-menu-wrapper">
+                    <div class="student-info">
+                        <strong id="student-name">Đang tải...</strong>
+                        <span id="student-major"></span>
+                        <span id="student-semester"></span>
+                    </div>
+
+                    <div id="user-avatar" class="user-avatar" tabindex="0" aria-label="Menu tài khoản và cài đặt">
+                        --
+                    </div>
+
+                    <div class="user-dropdown" role="menu" aria-label="Cài đặt hiển thị và vai trò">
+                        <div class="user-dropdown-section">
+                            <span class="user-dropdown-label">Giao diện</span>
+                            <div class="theme-switcher" role="group" aria-label="Chuyển chế độ giao diện Sáng / Tối">
+                                <button id="theme-btn-light" class="theme-btn" type="button" data-theme="light">
+                                    Sáng
+                                </button>
+                                <button id="theme-btn-dark" class="theme-btn" type="button" data-theme="dark">
+                                    Tối
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="user-dropdown-section">
+                            <span class="user-dropdown-label">Vai trò</span>
+                            <div class="role-switcher" role="group" aria-label="Chuyển đổi vai trò">
+                                <button id="role-btn-student" class="role-btn active" type="button" data-role="student">
+                                    Sinh viên
+                                </button>
+                                <button id="role-btn-teacher" class="role-btn" type="button" data-role="teacher">
+                                    Giảng viên
+                                </button>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-
-                <div class="student-info">
-                    <strong id="student-name">Đang tải...</strong>
-                    <span id="student-major"></span>
-                    <span id="student-semester"></span>
-                </div>
-
-                <button id="toggle-chat-pane-btn" class="chat-pane-toggle-btn" type="button" title="Thu gọn hoặc mở rộng khung Chatbot AI">
-                    <span id="toggle-chat-pane-label">Ẩn AI</span>
-                </button>
-
-                <button id="theme-toggle" class="theme-toggle-btn" aria-label="Chuyển chế độ giao diện Sáng / Tối" title="Chuyển giao diện Sáng / Tối" type="button">
-                    <span class="theme-icon light-icon" aria-hidden="true">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="5"></circle>
-                            <line x1="12" y1="1" x2="12" y2="3"></line>
-                            <line x1="12" y1="21" x2="12" y2="23"></line>
-                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-                            <line x1="1" y1="12" x2="3" y2="12"></line>
-                            <line x1="21" y1="12" x2="23" y2="12"></line>
-                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-                        </svg>
-                    </span>
-                    <span class="theme-icon dark-icon" aria-hidden="true">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-                        </svg>
-                    </span>
-                </button>
             </div>
         </header>
 
@@ -401,27 +399,28 @@
             </div>
 
             <!-- PHẦN 2 (PHẢI): KHUNG CHATBOT CỐ ĐỊNH ĐIỀU PHỐI AGENT -->
-            <aside id="chatbot-pane" class="chatbot-pane" aria-label="Khung Agent AI">
-                <div class="chat-wrapper card">
-                    <div class="chat-header">
-                        <div class="chat-header-left">
-                            <div class="bot-avatar">AI</div>
-                            <div class="bot-meta">
-                                <h2 id="chat-role-title">Agent Cố vấn Học vụ AI</h2>
-                                <p id="chat-role-subtitle" class="status-indicator">
-                                    <span class="status-dot"></span>
-                                    Hỏi để tự động sinh lịch học, tra điểm &amp; quy chế
-                                </p>
-                            </div>
-                        </div>
-                        <button id="expand-chat-pane-btn" class="chat-expand-btn" type="button" title="Mở rộng / Thu nhỏ khung chat">
-                            Mở rộng
-                        </button>
+            <aside id="chatbot-pane" class="chatbot-pane chat" aria-label="Khung Agent AI">
+                <header class="chat__head">
+                    <div class="chat__avatar">AI</div>
+                    <div class="chat__title">
+                        <strong id="chat-role-title">Cố vấn học vụ</strong>
+                        <i class="dot" title="Trực tuyến"></i>
                     </div>
+                    <button class="chat__icon-btn" id="expand-chat-pane-btn" type="button" title="Mở rộng / Thu nhỏ khung chat" aria-label="Mở rộng">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                        </svg>
+                    </button>
+                </header>
 
-                    <div class="quick-prompts">
-                        <span class="quick-title">Gợi ý nhanh (bấm để AI tự dựng nội dung):</span>
-                        <div id="quick-prompts-list" class="chips-list">
+                <div class="chat__body" id="chatBody">
+                    <!-- Trạng thái trống: ẩn đi khi có tin nhắn đầu tiên -->
+                    <div class="chat__empty" id="chatEmpty">
+                        <div class="chat__empty-icon">✦</div>
+                        <h3>Mình có thể giúp gì?</h3>
+                        <p>Xếp lịch học, tra điểm, kiểm tra nguy cơ cấm thi.</p>
+                        <div id="quick-prompts-list" class="chips">
                             <!-- Populated dynamically by role in app.js -->
                         </div>
                     </div>
@@ -429,18 +428,17 @@
                     <div id="chat-messages" class="chat-messages">
                         <!-- Initial greeting populated dynamically by role -->
                     </div>
-
-                    <form id="chat-form" class="chat-input-container">
-                        <input id="chat-input" type="text" placeholder="Ví dụ: 'Xếp giúp mình lịch học 18 tín chỉ'..." autocomplete="off" required>
-                        <button id="chat-send-btn" type="submit" class="chat-send-btn">
-                            <span>Gửi</span>
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <line x1="22" y1="2" x2="11" y2="13"></line>
-                                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-                            </svg>
-                        </button>
-                    </form>
                 </div>
+
+                <form id="chat-form" class="chat__foot">
+                    <input id="chat-input" type="text" placeholder="Nhắn cho trợ lý…" autocomplete="off" required />
+                    <button id="chat-send-btn" class="chat__send" type="submit" aria-label="Gửi">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+                        </svg>
+                    </button>
+                </form>
             </aside>
         </div>
     </div>

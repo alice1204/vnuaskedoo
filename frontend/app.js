@@ -685,12 +685,8 @@ const ROLE_CONFIG = {
                 <div class="avatar"></div>
                 <div class="message-bubble bot-bubble">
                     <p>Xin chào! Mình là <strong>Agent Cố vấn Học vụ AI</strong>.</p>
-                    <p>Bạn đang xem <strong>Tổng quan Sinh viên</strong> ở bên trái. Khi bạn hỏi mình các yêu cầu như <em>"Xếp giúp mình lịch học 18 tín chỉ"</em>, giao diện bên trái sẽ <strong>tự động sinh thời khóa biểu đề xuất</strong> kèm nút quay lại tổng quan.</p>
-                    <ul>
-                        <li><strong>Tự động xếp lịch:</strong> Xếp thời khóa biểu 15–25 tín chỉ theo tiến độ cá nhân.</li>
-                        <li><strong>Điểm số &amp; Cảnh báo:</strong> Tính điểm thi cuối kỳ cần đạt, kiểm tra nguy cơ cấm thi.</li>
-                        <li><strong>Tiến trình &amp; Quy chế:</strong> Tra cứu K67–K70, môn tương đương và quy chế tín chỉ.</li>
-                    </ul>
+                    <p>Mình có thể hỗ trợ bạn tự động xếp thời khóa biểu (15–25 tín chỉ), tính điểm thi cần đạt hoặc tra cứu quy chế và tiến trình học tập.</p>
+                    <p>Hãy chọn nhanh gợi ý bên dưới hoặc nhập câu hỏi của bạn nhé!</p>
                 </div>
             </div>
         `,
@@ -710,7 +706,7 @@ const ROLE_CONFIG = {
                 <div class="avatar"></div>
                 <div class="message-bubble bot-bubble">
                     <p>Xin chào Thầy/Cô! Mình là <strong>Agent Trợ lý Quản lý Lớp học phần AI</strong>.</p>
-                    <p>Thầy/Cô đang xem <strong>Tổng quan Giảng viên</strong> ở bên trái. Khi Thầy/Cô hỏi về bất kỳ lớp học phần nào (ví dụ: <em>"Xem tình hình lớp Cơ sở dữ liệu"</em>), giao diện bên trái sẽ <strong>tự động hiển thị sổ điểm, phổ điểm &amp; danh sách sinh viên cần lưu ý</strong> của lớp đó.</p>
+                    <p>Hãy hỏi về bất kỳ lớp học phần nào để xem sổ điểm, phổ điểm và danh sách sinh viên cần lưu ý ở khung bên trái.</p>
                 </div>
             </div>
         `,
@@ -743,14 +739,11 @@ function showDefaultOverview() {
 function renderRoleChatUI(role) {
     const cfg = ROLE_CONFIG[role] || ROLE_CONFIG.student;
     if (chatRoleTitle) chatRoleTitle.textContent = cfg.title;
-    if (chatRoleSubtitle) {
-        chatRoleSubtitle.innerHTML = `<span class="status-dot"></span> ${cfg.subtitle}`;
-    }
     if (chatInput) chatInput.placeholder = cfg.placeholder;
 
     if (quickPromptsList) {
         quickPromptsList.innerHTML = cfg.prompts.map(p => `
-            <button class="chip-btn" type="button" data-query="${escapeHtml(p.query)}">${escapeHtml(p.label)}</button>
+            <button class="chip" type="button" data-query="${escapeHtml(p.query)}">${escapeHtml(p.label)}</button>
         `).join("");
     }
 
@@ -758,19 +751,38 @@ function renderRoleChatUI(role) {
         chatMessages.innerHTML = roleChatHistoryHtml[role] || cfg.greetingHtml;
         chatMessages.scrollTop = chatMessages.scrollHeight;
     }
+
+    const chatEmpty = document.getElementById("chatEmpty");
+    if (chatEmpty) {
+        const hasUserMessages = chatMessages && chatMessages.querySelector(".user-message, .msg--user");
+        chatEmpty.style.display = hasUserMessages ? "none" : "";
+    }
+}
+
+function getInitials(name) {
+    if (!name || typeof name !== "string") return "--";
+    const parts = name.trim().split(/\s+/).filter(Boolean);
+    if (parts.length === 0) return "--";
+    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+    return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
 }
 
 function updateTopbarIdentity(role) {
+    const userAvatar = document.getElementById("user-avatar");
     if (role === "teacher") {
-        studentName.textContent = "ThS. Nguyễn Giảng Viên";
-        studentMajor.textContent = "Mã GV: GV001 · Khoa CNTT";
-        studentSemester.textContent = "Chế độ Giảng viên";
+        const displayName = "ThS. Nguyễn Giảng Viên";
+        studentName.textContent = displayName;
+        studentMajor.textContent = "GV001 | Khoa CNTT";
+        studentSemester.textContent = "";
+        if (userAvatar) userAvatar.textContent = "GV";
     } else if (cachedStudentProfile) {
-        studentName.textContent = cachedStudentProfile.name ?? "Sinh viên";
-        studentMajor.textContent = cachedStudentProfile.major ?? "";
-        studentSemester.textContent = cachedStudentProfile.current_semester
-            ? `Học kỳ ${cachedStudentProfile.current_semester}`
-            : "";
+        const displayName = cachedStudentProfile.name ?? "Sinh viên";
+        const studentId = cachedStudentProfile.student_id ?? "";
+        const major = cachedStudentProfile.major ?? "";
+        studentName.textContent = displayName;
+        studentMajor.textContent = [studentId, major].filter(Boolean).join(" | ");
+        studentSemester.textContent = "";
+        if (userAvatar) userAvatar.textContent = getInitials(displayName);
     }
 }
 
@@ -811,18 +823,13 @@ if (btnBackFromTeacher) {
     btnBackFromTeacher.addEventListener("click", () => showCanvasView(viewTeacherOverview));
 }
 
-// PERSISTENT RIGHT CHATBOT PANE COLLAPSE / EXPAND
+// PERSISTENT RIGHT CHATBOT PANE EXPAND
 const workspaceShell = document.getElementById("workspace-shell");
-const toggleChatPaneBtn = document.getElementById("toggle-chat-pane-btn");
-const toggleChatPaneLabel = document.getElementById("toggle-chat-pane-label");
 const expandChatPaneBtn = document.getElementById("expand-chat-pane-btn");
 
 function setChatbotCollapsed(collapsed) {
     if (!workspaceShell) return;
     workspaceShell.classList.toggle("chat-collapsed", collapsed);
-    if (toggleChatPaneLabel) {
-        toggleChatPaneLabel.textContent = collapsed ? "Mở AI" : "Ẩn AI";
-    }
 }
 
 function ensureChatbotVisible() {
@@ -831,18 +838,13 @@ function ensureChatbotVisible() {
     }
 }
 
-if (toggleChatPaneBtn) {
-    toggleChatPaneBtn.addEventListener("click", () => {
-        const isCollapsed = workspaceShell.classList.contains("chat-collapsed");
-        setChatbotCollapsed(!isCollapsed);
-    });
-}
-
 if (expandChatPaneBtn) {
     expandChatPaneBtn.addEventListener("click", () => {
         if (!workspaceShell) return;
         const isExpanded = workspaceShell.classList.toggle("chat-expanded");
-        expandChatPaneBtn.textContent = isExpanded ? "Thu nhỏ" : "Mở rộng";
+        const label = isExpanded ? "Thu nhỏ" : "Mở rộng";
+        expandChatPaneBtn.setAttribute("title", label);
+        expandChatPaneBtn.setAttribute("aria-label", label);
     });
 }
 
@@ -1034,10 +1036,12 @@ chatForm.addEventListener("submit", (e) => {
 // Delegated click handler for dynamic Quick Prompt chips
 if (quickPromptsList) {
     quickPromptsList.addEventListener("click", (e) => {
-        const btn = e.target.closest(".chip-btn");
+        const btn = e.target.closest(".chip, .chip-btn");
         if (!btn) return;
         const query = btn.getAttribute("data-query");
         if (query) {
+            const chatEmpty = document.getElementById("chatEmpty");
+            if (chatEmpty) chatEmpty.style.display = "none";
             sendChatMessage(query);
         }
     });
@@ -1047,21 +1051,20 @@ if (quickPromptsList) {
 // DARK / LIGHT MODE CONTROLLER
 // ==========================================
 function initThemeToggle() {
-    const themeToggleBtn = document.getElementById("theme-toggle");
-    if (!themeToggleBtn) return;
+    const themeBtnLight = document.getElementById("theme-btn-light");
+    const themeBtnDark = document.getElementById("theme-btn-dark");
+    if (!themeBtnLight && !themeBtnDark) return;
 
     function applyTheme(isDark) {
         if (isDark) {
             document.documentElement.classList.add("dark-mode");
             document.body.classList.add("dark-mode");
-            themeToggleBtn.setAttribute("aria-label", "Chuyển sang giao diện Sáng");
-            themeToggleBtn.setAttribute("title", "Chuyển sang giao diện Sáng");
         } else {
             document.documentElement.classList.remove("dark-mode");
             document.body.classList.remove("dark-mode");
-            themeToggleBtn.setAttribute("aria-label", "Chuyển sang giao diện Tối");
-            themeToggleBtn.setAttribute("title", "Chuyển sang giao diện Tối");
         }
+        if (themeBtnLight) themeBtnLight.classList.toggle("active", !isDark);
+        if (themeBtnDark) themeBtnDark.classList.toggle("active", isDark);
     }
 
     // 1. Initial State check
@@ -1070,13 +1073,19 @@ function initThemeToggle() {
     const isDark = savedTheme ? savedTheme === "dark" : prefersDark;
     applyTheme(isDark);
 
-    // 2. Click Handler
-    themeToggleBtn.addEventListener("click", () => {
-        const currentlyDark = document.body.classList.contains("dark-mode");
-        const nextDark = !currentlyDark;
-        applyTheme(nextDark);
-        localStorage.setItem("theme", nextDark ? "dark" : "light");
-    });
+    // 2. Click Handlers
+    if (themeBtnLight) {
+        themeBtnLight.addEventListener("click", () => {
+            applyTheme(false);
+            localStorage.setItem("theme", "light");
+        });
+    }
+    if (themeBtnDark) {
+        themeBtnDark.addEventListener("click", () => {
+            applyTheme(true);
+            localStorage.setItem("theme", "dark");
+        });
+    }
 
     // 3. Listen for OS theme changes if user hasn't explicitly set a preference
     if (window.matchMedia) {
