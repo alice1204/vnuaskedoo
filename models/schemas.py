@@ -86,7 +86,7 @@ class UpdateGradeRequest(BaseModel):
     course_code: str
     class_code: Optional[str] = None
     component_key: str = Field(..., description="Mã đầu điểm, ví dụ: tp1, tp2, tp3")
-    score: float = Field(..., ge=0.0, le=10.0, description="Điểm chấm hệ 10 (0.0 - 10.0)")
+    score: Optional[float] = Field(None, ge=0.0, le=10.0, description="Điểm chấm hệ 10 (0.0 - 10.0), hoặc null để xóa điểm")
 
 
 class TargetScoreRequest(BaseModel):

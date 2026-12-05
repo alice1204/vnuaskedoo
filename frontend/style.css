@@ -3332,3 +3332,332 @@ body.dark-mode .chip:hover {
     -webkit-mask-image: linear-gradient(to bottom, #000 85%, transparent);
             mask-image: linear-gradient(to bottom, #000 85%, transparent);
 }
+
+
+/* === TP1 SUB-COMPONENTS CONFIG & STUDENT DETAIL MODAL === */
+.gradebook-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.tp1-config-panel {
+    margin: 12px 0 18px;
+    padding: 16px 18px;
+    border: 1px solid var(--border-color, #e2e8f0);
+    border-radius: 12px;
+    background: #f8fafc;
+}
+
+.tp1-config-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.tp1-config-desc {
+    margin: 4px 0 0;
+    font-size: 0.85rem;
+    color: var(--text-secondary, #64748b);
+}
+
+.tp1-icon-close {
+    background: transparent;
+    border: none;
+    font-size: 1.4rem;
+    line-height: 1;
+    color: var(--text-secondary, #64748b);
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 6px;
+}
+
+.tp1-icon-close:hover {
+    background: rgba(15, 23, 42, 0.06);
+    color: var(--text-primary, #0f172a);
+}
+
+.tp1-config-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.tp1-config-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.tp1-config-item input {
+    flex: 1;
+    padding: 8px 12px;
+    border: 1px solid var(--border-color, #cbd5e1);
+    border-radius: 8px;
+    font-size: 0.9rem;
+    background: #fff;
+}
+
+.tp1-config-remove-btn {
+    padding: 7px 12px;
+    border: 1px solid #fecaca;
+    background: #fef2f2;
+    color: #dc2626;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    cursor: pointer;
+}
+
+.tp1-config-remove-btn:hover {
+    background: #fee2e2;
+}
+
+.tp1-config-add-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.tp1-config-add-row input {
+    flex: 1;
+    padding: 8px 12px;
+    border: 1px solid var(--border-color, #cbd5e1);
+    border-radius: 8px;
+    font-size: 0.9rem;
+    background: #fff;
+}
+
+.gradebook-row-clickable {
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.gradebook-row-clickable:hover {
+    background-color: #f1f5f9;
+}
+
+.tp1-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 1200;
+}
+
+.tp1-modal-backdrop.hidden {
+    display: none;
+}
+
+.tp1-modal-card {
+    width: 100%;
+    max-width: 580px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.2);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    max-height: 88vh;
+}
+
+.tp1-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--border-color, #e2e8f0);
+}
+
+.tp1-modal-header h3 {
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.tp1-modal-subtitle {
+    margin: 4px 0 0;
+    font-size: 0.86rem;
+    color: var(--text-secondary, #64748b);
+}
+
+.tp1-modal-body {
+    padding: 18px 22px;
+    overflow-y: auto;
+}
+
+.sd-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.sd-summary-item {
+    padding: 10px 12px;
+    border: 1px solid var(--border-color, #e2e8f0);
+    border-radius: 10px;
+    background: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.sd-summary-item span {
+    font-size: 0.75rem;
+    color: var(--text-secondary, #64748b);
+}
+
+.sd-summary-item strong {
+    font-size: 1rem;
+    color: var(--text-primary, #0f172a);
+}
+
+.sd-summary-tp1 {
+    border-color: #bfdbfe;
+    background: #eff6ff;
+}
+
+.sd-tp1-section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.sd-tp1-hint {
+    font-size: 0.78rem;
+    color: var(--text-secondary, #64748b);
+}
+
+.sd-tp1-items-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sd-tp1-item-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    border: 1px solid var(--border-color, #e2e8f0);
+    border-radius: 10px;
+    background: #fff;
+}
+
+.sd-tp1-item-row label {
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--text-primary, #0f172a);
+}
+
+.sd-tp1-item-row input {
+    width: 100px;
+    padding: 6px 10px;
+    border: 1px solid var(--border-color, #cbd5e1);
+    border-radius: 8px;
+    font-size: 0.92rem;
+    text-align: center;
+}
+
+.tp1-modal-footer {
+    padding: 14px 22px;
+    border-top: 1px solid var(--border-color, #e2e8f0);
+    display: flex;
+    justify-content: flex-end;
+}
+
+@media (max-width: 640px) {
+    .sd-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.tp1-modal-card--compact {
+    max-width: 460px;
+}
+
+.tp1-modal-footer--between {
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.sd-summary-item label {
+    font-size: 0.75rem;
+    color: var(--text-secondary, #64748b);
+}
+
+.sd-summary-input {
+    width: 100%;
+    padding: 4px 8px;
+    border: 1px solid var(--border-color, #cbd5e1);
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-primary, #0f172a);
+    background: #fff;
+    box-sizing: border-box;
+}
+
+.sd-save-status {
+    margin-top: 12px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    line-height: 1.4;
+}
+
+.sd-save-status.success {
+    background: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+}
+
+.sd-save-status.error {
+    background: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
+
+.sd-save-status.info {
+    background: #eff6ff;
+    color: #1e40af;
+    border: 1px solid #bfdbfe;
+}
+
+.sd-input-clear-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.sd-clear-btn {
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 1px solid var(--border-color, #cbd5e1);
+    border-radius: 6px;
+    background: #f8fafc;
+    color: var(--text-secondary, #64748b);
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sd-clear-btn:hover {
+    background: #fee2e2;
+    border-color: #fecaca;
+    color: #dc2626;
+}

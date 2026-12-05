@@ -368,9 +368,12 @@
                         <div class="card-header-row">
                             <div>
                                 <h2>Danh sách điểm lớp học phần</h2>
-                                <p>Theo dõi kết quả học tập và các đầu điểm thành phần của sinh viên trong lớp.</p>
+                                <p>Theo dõi kết quả học tập và các đầu điểm thành phần của sinh viên trong lớp. Bấm vào sinh viên để xem và nhập chi tiết đầu điểm TP1.</p>
                             </div>
-                            <button id="refresh-gradebook-btn" class="secondary-button" type="button">Làm mới dữ liệu</button>
+                            <div class="gradebook-actions">
+                                <button id="tp1-config-btn" class="secondary-button" type="button">Thiết lập đầu điểm TP1</button>
+                                <button id="refresh-gradebook-btn" class="secondary-button" type="button">Làm mới dữ liệu</button>
+                            </div>
                         </div>
 
                         <div class="table-responsive">
@@ -394,6 +397,86 @@
                             </table>
                         </div>
                     </section>
+
+                    <!-- Modal cấu hình đầu điểm TP1 -->
+                    <div id="tp1-config-modal" class="tp1-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="tp1-config-modal-title">
+                        <div class="tp1-modal-card tp1-modal-card--compact">
+                            <div class="tp1-modal-header">
+                                <div>
+                                    <h3 id="tp1-config-modal-title">Cấu hình đầu điểm TP1</h3>
+                                    <p class="tp1-modal-subtitle">Điểm TP1 được tính bằng trung bình cộng các đầu điểm đang có.</p>
+                                </div>
+                                <button id="tp1-config-close-btn" class="tp1-icon-close" type="button" title="Đóng">&times;</button>
+                            </div>
+                            <div class="tp1-modal-body">
+                                <div id="tp1-config-list" class="tp1-config-list"></div>
+                                <div class="tp1-config-add-row">
+                                    <input id="tp1-new-item-input" type="text" placeholder="Tên đầu điểm mới (vd: Điểm danh, Bài tập...)" maxlength="60" />
+                                    <button id="tp1-add-item-btn" class="primary-button" type="button">Thêm</button>
+                                </div>
+                            </div>
+                            <div class="tp1-modal-footer">
+                                <button id="tp1-config-done-btn" class="secondary-button" type="button">Xong</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Modal chi tiết điểm sinh viên (TP1 chi tiết + sửa TP2/TP3) -->
+                    <div id="student-detail-modal" class="tp1-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="sd-modal-title">
+                        <div class="tp1-modal-card">
+                            <div class="tp1-modal-header">
+                                <div>
+                                    <h3 id="sd-modal-title">Chi tiết điểm sinh viên</h3>
+                                    <p id="sd-modal-subtitle" class="tp1-modal-subtitle"></p>
+                                </div>
+                                <button id="sd-modal-close-btn" class="tp1-icon-close" type="button" title="Đóng">&times;</button>
+                            </div>
+
+                            <div class="tp1-modal-body">
+                                <div class="sd-summary-grid">
+                                    <div class="sd-summary-item sd-summary-tp1">
+                                        <span>Chuyên cần (TP1 - 10%)</span>
+                                        <strong id="sd-tp1-score">--</strong>
+                                    </div>
+                                    <div class="sd-summary-item">
+                                        <label for="sd-tp2-input">Giữa kỳ (TP2 - 30%)</label>
+                                        <div class="sd-input-clear-wrap">
+                                            <input id="sd-tp2-input" class="sd-summary-input" type="number" min="0" max="10" step="0.1" placeholder="--" />
+                                            <button type="button" class="sd-clear-btn" data-clear-target="sd-tp2-input" title="Xóa điểm TP2">&times;</button>
+                                        </div>
+                                    </div>
+                                    <div class="sd-summary-item">
+                                        <label for="sd-tp3-input">Cuối kỳ (TP3 - 60%)</label>
+                                        <div class="sd-input-clear-wrap">
+                                            <input id="sd-tp3-input" class="sd-summary-input" type="number" min="0" max="10" step="0.1" placeholder="--" />
+                                            <button type="button" class="sd-clear-btn" data-clear-target="sd-tp3-input" title="Xóa điểm TP3">&times;</button>
+                                        </div>
+                                    </div>
+                                    <div class="sd-summary-item">
+                                        <span>Hệ 10 / Điểm chữ</span>
+                                        <strong id="sd-total-score">--</strong>
+                                    </div>
+                                </div>
+
+                                <div class="sd-tp1-section">
+                                    <div class="sd-tp1-section-head">
+                                        <strong>Các đầu điểm thành phần TP1</strong>
+                                        <span class="sd-tp1-hint">Thang 0 – 10 (tự tính trung bình cộng)</span>
+                                    </div>
+                                    <div id="sd-tp1-items-list" class="sd-tp1-items-list"></div>
+                                </div>
+                                <div id="sd-save-status" class="sd-save-status hidden" aria-live="polite"></div>
+                            </div>
+
+                            <div class="tp1-modal-footer tp1-modal-footer--between">
+                                <button id="sd-modal-done-btn" class="secondary-button" type="button">Đóng</button>
+                                <div style="display: flex; gap: 8px;">
+                                    <button id="sd-analyze-ai-btn" class="secondary-button" type="button">Phân tích AI</button>
+                                    <button id="sd-save-grades-btn" class="primary-button" type="button">Lưu điểm</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </main>
 
             </div>

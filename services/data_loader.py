@@ -116,7 +116,7 @@ def update_grade_component(
     student_id: str,
     course_code: str,
     component_key: str,
-    new_score: float,
+    new_score: Optional[float],
     class_code: Optional[str] = None
 ) -> dict:
     """

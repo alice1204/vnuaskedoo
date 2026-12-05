@@ -700,6 +700,7 @@ const ROLE_CONFIG = {
             { label: "Lớp Cơ sở dữ liệu", query: "Kiểm tra tình hình lớp học phần Cơ sở dữ liệu (TH02001_01)" },
             { label: "SV nguy cơ cấm thi", query: "Lớp Nguyên lý hệ điều hành (TH02015_301) có sinh viên nào nguy cơ cấm thi không?" },
             { label: "Phổ điểm XSTK", query: "Phân tích phổ điểm lớp Xác suất thống kê (TH01007_03)" },
+            { label: "Phân tích SV đang chọn", query: "__ANALYZE_SELECTED_STUDENT__" },
         ],
         greetingHtml: `
             <div class="message-row bot-row">
@@ -951,11 +952,13 @@ function appendBotPlaceholder() {
     return row.querySelector(".message-bubble");
 }
 
-async function sendChatMessage(message) {
+async function sendChatMessage(message, options = {}) {
     if (!message || !message.trim()) return;
 
+    const { displayMessage = null, skipCanvasAction = false } = options;
+
     ensureChatbotVisible();
-    appendUserMessage(message);
+    appendUserMessage(displayMessage || message);
     chatInput.value = "";
     chatInput.disabled = true;
     chatSendBtn.disabled = true;
@@ -964,7 +967,9 @@ async function sendChatMessage(message) {
     if (chatWrapper) chatWrapper.classList.add("is-streaming");
 
     // Kích hoạt điều phối giao diện bên trái song song với luồng hội thoại Agent
-    handleAgentCanvasAction(message);
+    if (!skipCanvasAction) {
+        handleAgentCanvasAction(message);
+    }
 
     const botBubble = appendBotPlaceholder();
     let accumulatedText = "";
@@ -1039,6 +1044,20 @@ if (quickPromptsList) {
         const btn = e.target.closest(".chip, .chip-btn");
         if (!btn) return;
         const query = btn.getAttribute("data-query");
+        if (query === "__ANALYZE_SELECTED_STUDENT__") {
+            const chatEmpty = document.getElementById("chatEmpty");
+            if (chatEmpty) chatEmpty.style.display = "none";
+            const targetId = activeDetailStudentId || lastSelectedStudentId;
+            if (targetId) {
+                triggerStudentAiAnalysis(targetId);
+            } else {
+                appendUserMessage("Phân tích sinh viên đang chọn");
+                const hintBubble = appendBotPlaceholder();
+                hintBubble.innerHTML = `<p>Thầy/Cô vui lòng bấm chọn một sinh viên trong <strong>Danh sách điểm lớp học phần</strong> trước, sau đó bấm <strong>Phân tích AI</strong> hoặc chọn lại gợi ý này nhé.</p>`;
+                roleChatHistoryHtml[currentRole] = chatMessages.innerHTML;
+            }
+            return;
+        }
         if (query) {
             const chatEmpty = document.getElementById("chatEmpty");
             if (chatEmpty) chatEmpty.style.display = "none";
@@ -1124,6 +1143,151 @@ function getGradeBadgeHtml(letter) {
 
 
 let cachedTeacherClasses = [];
+let currentGradebookClassCode = "";
+let currentGradebookRecords = [];
+let activeDetailStudentId = null;
+let lastSelectedStudentId = null;
+
+const DEFAULT_TP1_ITEMS = [
+    { id: "tp1_attendance", name: "Điểm danh" },
+    { id: "tp1_participation", name: "Phát biểu trên lớp" },
+    { id: "tp1_homework", name: "Bài tập trên lớp" }
+];
+
+function getTp1ConfigStorageKey(classCode) {
+    return `kltn_tp1_config_${classCode}`;
+}
+
+function getTp1ScoresStorageKey(classCode) {
+    return `kltn_tp1_scores_${classCode}`;
+}
+
+function getTp1Config(classCode) {
+    if (!classCode) return [...DEFAULT_TP1_ITEMS];
+    try {
+        const raw = localStorage.getItem(getTp1ConfigStorageKey(classCode));
+        if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) return parsed;
+        }
+    } catch (e) {
+        console.warn("Không thể đọc cấu hình TP1 từ localStorage:", e);
+    }
+    return DEFAULT_TP1_ITEMS.map(item => ({ ...item }));
+}
+
+function saveTp1Config(classCode, config) {
+    if (!classCode) return;
+    localStorage.setItem(getTp1ConfigStorageKey(classCode), JSON.stringify(config));
+}
+
+function getTp1StudentScoresMap(classCode) {
+    if (!classCode) return {};
+    try {
+        const raw = localStorage.getItem(getTp1ScoresStorageKey(classCode));
+        if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") return parsed;
+        }
+    } catch (e) {
+        console.warn("Không thể đọc điểm thành phần TP1 từ localStorage:", e);
+    }
+    return {};
+}
+
+function saveTp1StudentScoresMap(classCode, map) {
+    if (!classCode) return;
+    localStorage.setItem(getTp1ScoresStorageKey(classCode), JSON.stringify(map));
+}
+
+function computeTp1Average(classCode, studentId, fallbackScore = null) {
+    const config = getTp1Config(classCode);
+    const scoresMap = getTp1StudentScoresMap(classCode);
+    const hasLocalEntry = Object.prototype.hasOwnProperty.call(scoresMap, studentId);
+    const studentScores = scoresMap[studentId] || {};
+
+    const validValues = config
+        .map(item => studentScores[item.id])
+        .filter(v => v !== null && v !== undefined && v !== "" && !Number.isNaN(Number(v)))
+        .map(Number);
+
+    if (validValues.length === 0) {
+        return hasLocalEntry ? null : fallbackScore;
+    }
+
+    const sum = validValues.reduce((acc, val) => acc + val, 0);
+    return Math.round((sum / validValues.length) * 10) / 10;
+}
+
+function computeLetterGrade(score10) {
+    if (score10 === null || score10 === undefined || Number.isNaN(Number(score10))) return null;
+    const s = Number(score10);
+    if (s >= 8.5) return "A";
+    if (s >= 8.0) return "B+";
+    if (s >= 7.0) return "B";
+    if (s >= 6.5) return "C+";
+    if (s >= 5.5) return "C";
+    if (s >= 5.0) return "D+";
+    if (s >= 4.0) return "D";
+    return "F";
+}
+
+function syncRecordWithTp1(record, classCode) {
+    const comps = record.components || {};
+    const baseTp1 = record._baseTp1 !== undefined
+        ? record._baseTp1
+        : (comps.tp1?.score !== null && comps.tp1?.score !== undefined ? comps.tp1.score : null);
+    record._baseTp1 = baseTp1;
+
+    const newTp1 = computeTp1Average(classCode, record.student_id, baseTp1);
+    if (!record.components) record.components = {};
+    if (!record.components.tp1) record.components.tp1 = {};
+    record.components.tp1.score = newTp1;
+
+    const tp2 = comps.tp2?.score !== null && comps.tp2?.score !== undefined ? Number(comps.tp2.score) : null;
+    const tp3 = comps.tp3?.score !== null && comps.tp3?.score !== undefined ? Number(comps.tp3.score) : null;
+
+    if (newTp1 !== null && tp2 !== null && tp3 !== null) {
+        const total = Math.round((0.1 * Number(newTp1) + 0.3 * tp2 + 0.6 * tp3) * 10) / 10;
+        record.total_score_10 = total;
+        record.letter_grade = computeLetterGrade(total);
+    } else {
+        record.total_score_10 = null;
+        record.letter_grade = null;
+    }
+}
+
+function renderGradebookTable() {
+    const tbody = document.getElementById("gradebook-tbody");
+    if (!tbody) return;
+
+    if (!currentGradebookRecords || currentGradebookRecords.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="9" class="text-center text-muted">Lớp học phần hiện chưa có sinh viên đăng ký.</td></tr>`;
+        return;
+    }
+
+    tbody.innerHTML = currentGradebookRecords.map((r, index) => {
+        syncRecordWithTp1(r, currentGradebookClassCode);
+        const comps = r.components || {};
+        const tp1Score = comps.tp1?.score !== null && comps.tp1?.score !== undefined ? comps.tp1.score : null;
+        const tp2Score = comps.tp2?.score !== null && comps.tp2?.score !== undefined ? comps.tp2.score : null;
+        const tp3Score = comps.tp3?.score !== null && comps.tp3?.score !== undefined ? comps.tp3.score : null;
+
+        return `
+            <tr class="gradebook-row-clickable" data-student-id="${r.student_id}" title="Bấm để xem và nhập chi tiết đầu điểm TP1">
+                <td class="text-center">${index + 1}</td>
+                <td><strong>${r.student_id}</strong></td>
+                <td>${r.student_name || '--'}</td>
+                <td><small>${r.cohort || ''} ${r.major || ''}</small></td>
+                <td class="text-center"><strong>${tp1Score !== null ? tp1Score : '<span class="text-muted">--</span>'}</strong></td>
+                <td class="text-center"><strong>${tp2Score !== null ? tp2Score : '<span class="text-muted">--</span>'}</strong></td>
+                <td class="text-center"><strong>${tp3Score !== null ? tp3Score : '<span class="text-muted">--</span>'}</strong></td>
+                <td class="text-center"><strong>${r.total_score_10 !== null ? r.total_score_10 : '--'}</strong></td>
+                <td class="text-center">${getGradeBadgeHtml(r.letter_grade)}</td>
+            </tr>
+        `;
+    }).join("");
+}
 
 async function loadTeacherClasses() {
     const classSelect = document.getElementById("teacher-class-select");
@@ -1231,38 +1395,184 @@ async function loadClassGradebook(classCode) {
             riskList.innerHTML = `<p class="text-muted" style="color: #10b981;">Toàn bộ sinh viên trong lớp đều có điểm thành phần an toàn!</p>`;
         }
 
-        // 4. Render Bảng danh sách điểm (chỉ xem, không sửa điểm)
-        const records = gradesData.grades || [];
-        if (records.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="9" class="text-center text-muted">Lớp học phần hiện chưa có sinh viên đăng ký.</td></tr>`;
-            return;
+        // 4. Render Bảng danh sách điểm (hỗ trợ chi tiết TP1)
+        currentGradebookClassCode = classCode;
+        currentGradebookRecords = gradesData.grades || [];
+        renderGradebookTable();
+
+        const configModal = document.getElementById("tp1-config-modal");
+        if (configModal && !configModal.classList.contains("hidden")) {
+            renderTp1ConfigPanel();
         }
-
-        tbody.innerHTML = records.map((r, index) => {
-            const comps = r.components || {};
-            const tp1Score = comps.tp1?.score !== null && comps.tp1?.score !== undefined ? comps.tp1.score : null;
-            const tp2Score = comps.tp2?.score !== null && comps.tp2?.score !== undefined ? comps.tp2.score : null;
-            const tp3Score = comps.tp3?.score !== null && comps.tp3?.score !== undefined ? comps.tp3.score : null;
-
-            return `
-                <tr>
-                    <td class="text-center">${index + 1}</td>
-                    <td><strong>${r.student_id}</strong></td>
-                    <td>${r.student_name || '--'}</td>
-                    <td><small>${r.cohort || ''} ${r.major || ''}</small></td>
-                    <td class="text-center"><strong>${tp1Score !== null ? tp1Score : '<span class="text-muted">--</span>'}</strong></td>
-                    <td class="text-center"><strong>${tp2Score !== null ? tp2Score : '<span class="text-muted">--</span>'}</strong></td>
-                    <td class="text-center"><strong>${tp3Score !== null ? tp3Score : '<span class="text-muted">--</span>'}</strong></td>
-                    <td class="text-center"><strong>${r.total_score_10 !== null ? r.total_score_10 : '--'}</strong></td>
-                    <td class="text-center">${getGradeBadgeHtml(r.letter_grade)}</td>
-                </tr>
-            `;
-        }).join("");
 
     } catch (error) {
         console.error("Lỗi khi tải danh sách điểm:", error);
         tbody.innerHTML = `<tr><td colspan="9" class="text-center text-muted" style="color: #ef4444;">Không thể nạp dữ liệu: ${error.message}</td></tr>`;
     }
+}
+
+function renderTp1ConfigPanel() {
+    const listEl = document.getElementById("tp1-config-list");
+    if (!listEl) return;
+
+    const config = getTp1Config(currentGradebookClassCode);
+    if (config.length === 0) {
+        listEl.innerHTML = `<p class="text-muted" style="margin: 0;">Chưa có đầu điểm nào. Hãy thêm đầu điểm mới bên dưới.</p>`;
+        return;
+    }
+
+    listEl.innerHTML = config.map(item => `
+        <div class="tp1-config-item" data-item-id="${item.id}">
+            <input type="text" class="tp1-rename-input" value="${item.name.replace(/"/g, "&quot;")}" data-item-id="${item.id}" maxlength="60" />
+            <button type="button" class="tp1-config-remove-btn" data-item-id="${item.id}">Xóa</button>
+        </div>
+    `).join("");
+}
+
+function openStudentDetailModal(studentId) {
+    const modal = document.getElementById("student-detail-modal");
+    if (!modal) return;
+
+    const record = currentGradebookRecords.find(r => String(r.student_id) === String(studentId));
+    if (!record) return;
+
+    activeDetailStudentId = record.student_id;
+    lastSelectedStudentId = record.student_id;
+    syncRecordWithTp1(record, currentGradebookClassCode);
+
+    document.getElementById("sd-modal-title").textContent = `${record.student_name || "Sinh viên"} (${record.student_id})`;
+    document.getElementById("sd-modal-subtitle").textContent =
+        `Lớp: ${currentGradebookClassCode} • ${record.cohort || ""} ${record.major || ""}`.trim();
+
+    updateModalSummaryScores(record);
+
+    const config = getTp1Config(currentGradebookClassCode);
+    const scoresMap = getTp1StudentScoresMap(currentGradebookClassCode);
+    const studentScores = scoresMap[record.student_id] || {};
+    const itemsListEl = document.getElementById("sd-tp1-items-list");
+
+    if (config.length === 0) {
+        itemsListEl.innerHTML = `<p class="text-muted" style="margin: 0;">Chưa thiết lập đầu điểm thành phần TP1 cho lớp này.</p>`;
+    } else {
+        itemsListEl.innerHTML = config.map(item => {
+            const val = studentScores[item.id] !== undefined && studentScores[item.id] !== null ? studentScores[item.id] : "";
+            return `
+                <div class="sd-tp1-item-row">
+                    <label for="sd-input-${item.id}">${item.name}</label>
+                    <div class="sd-input-clear-wrap">
+                        <input id="sd-input-${item.id}" type="number" min="0" max="10" step="0.1"
+                               class="sd-tp1-score-input" data-item-id="${item.id}" value="${val}" placeholder="--" />
+                        <button type="button" class="sd-clear-btn" data-clear-item="${item.id}" title="Xóa điểm">&times;</button>
+                    </div>
+                </div>
+            `;
+        }).join("");
+    }
+
+    modal.classList.remove("hidden");
+}
+
+function updateModalSummaryScores(record) {
+    const comps = record.components || {};
+    const tp1 = comps.tp1?.score ?? null;
+    const tp2 = comps.tp2?.score ?? null;
+    const tp3 = comps.tp3?.score ?? null;
+
+    document.getElementById("sd-tp1-score").textContent = tp1 !== null ? tp1 : "--";
+    const tp2Input = document.getElementById("sd-tp2-input");
+    const tp3Input = document.getElementById("sd-tp3-input");
+    if (tp2Input && document.activeElement !== tp2Input) {
+        tp2Input.value = tp2 !== null ? tp2 : "";
+    }
+    if (tp3Input && document.activeElement !== tp3Input) {
+        tp3Input.value = tp3 !== null ? tp3 : "";
+    }
+    const totalText = record.total_score_10 !== null && record.total_score_10 !== undefined
+        ? `${record.total_score_10}${record.letter_grade ? ` (${record.letter_grade})` : ""}`
+        : "--";
+    document.getElementById("sd-total-score").textContent = totalText;
+}
+
+function setSaveStatus(message, type = "info") {
+    const statusEl = document.getElementById("sd-save-status");
+    if (!statusEl) return;
+    if (!message) {
+        statusEl.textContent = "";
+        statusEl.className = "sd-save-status hidden";
+        return;
+    }
+    statusEl.textContent = message;
+    statusEl.className = `sd-save-status ${type}`;
+}
+
+function buildStudentAnalysisPrompt(record, classCode) {
+    const cls = cachedTeacherClasses.find(c => c.class_code === classCode);
+    const courseLabel = cls ? `${cls.course_name} (${classCode})` : classCode;
+    const comps = record.components || {};
+    const tp1 = comps.tp1?.score ?? "Chưa có";
+    const tp2 = comps.tp2?.score ?? "Chưa có";
+    const tp3 = comps.tp3?.score ?? "Chưa có";
+    const total10 = record.total_score_10 ?? "Chưa có";
+    const letter = record.letter_grade ?? "Chưa có";
+
+    const tp1Config = getTp1Config(classCode);
+    const scoresMap = getTp1StudentScoresMap(classCode);
+    const studentTp1Scores = scoresMap[record.student_id] || {};
+    const tp1Details = tp1Config.length > 0
+        ? tp1Config.map(item => {
+            const val = studentTp1Scores[item.id];
+            const scoreStr = (val !== undefined && val !== null && val !== "") ? `${val}/10` : "Chưa nhập";
+            return `- ${item.name}: ${scoreStr}`;
+        }).join("\n")
+        : "- Chưa chia đầu điểm nhỏ";
+
+    const statusNote = (typeof tp1 === "number" && tp1 < 5.0)
+        ? "Nguy cơ cấm thi (TP1 < 5.0)"
+        : (record.status || "Đang theo học");
+
+    return `Hãy đóng vai Cố vấn học vụ hỗ trợ giảng viên, phân tích chi tiết tình hình học tập của sinh viên dưới đây và xuất báo cáo ngắn gọn, thực tế bằng tiếng Việt:
+
+Thông tin sinh viên:
+- Họ và tên: ${record.student_name || "--"} (MSSV: ${record.student_id})
+- Lớp học phần: ${courseLabel}
+- Khóa/Ngành: ${record.cohort || ""} ${record.major || ""}
+- Trạng thái: ${statusNote}
+
+Bảng điểm chi tiết:
+- Điểm chuyên cần (TP1 - 10%): ${tp1}
+  Các đầu điểm thành phần trong TP1:
+${tp1Details}
+- Điểm giữa kỳ (TP2 - 30%): ${tp2}
+- Điểm cuối kỳ (TP3 - 60%): ${tp3}
+- Điểm tổng kết hệ 10: ${total10} | Điểm chữ: ${letter}
+
+Yêu cầu trình bày báo cáo theo đúng 3 mục rõ ràng:
+1. **Đánh giá điểm mạnh / điểm yếu:** Đối chiếu sự chênh lệch giữa các hoạt động trong TP1 và điểm thi (TP2, TP3).
+2. **Nhận định nguyên nhân khả dĩ:** Chỉ ra lỗ hổng kỹ năng hoặc thói quen học tập tương ứng.
+3. **Gợi ý hướng khắc phục cụ thể:** Đề xuất hành động thiết thực cho cả giảng viên và sinh viên ở giai đoạn tiếp theo.`;
+}
+
+function triggerStudentAiAnalysis(studentId) {
+    const record = currentGradebookRecords.find(r => String(r.student_id) === String(studentId));
+    if (!record) return;
+
+    syncRecordWithTp1(record, currentGradebookClassCode);
+    const prompt = buildStudentAnalysisPrompt(record, currentGradebookClassCode);
+    const displayMessage = `Phân tích điểm mạnh/yếu & đề xuất khắc phục cho SV ${record.student_name || ""} (${record.student_id}) - lớp ${currentGradebookClassCode}`;
+
+    closeStudentDetailModal();
+
+    const chatEmpty = document.getElementById("chatEmpty");
+    if (chatEmpty) chatEmpty.style.display = "none";
+
+    sendChatMessage(prompt, { displayMessage, skipCanvasAction: true });
+}
+
+function closeStudentDetailModal() {
+    const modal = document.getElementById("student-detail-modal");
+    if (modal) modal.classList.add("hidden");
+    setSaveStatus("");
+    activeDetailStudentId = null;
 }
 
 function initTeacherEventListeners() {
@@ -1280,6 +1590,247 @@ function initTeacherEventListeners() {
         refreshBtn.addEventListener("click", () => {
             const classCode = document.getElementById("teacher-class-select").value;
             if (classCode) loadClassGradebook(classCode);
+        });
+    }
+
+    // Mở / đóng modal thiết lập đầu điểm TP1
+    const tp1ConfigBtn = document.getElementById("tp1-config-btn");
+    const tp1ConfigModal = document.getElementById("tp1-config-modal");
+    const tp1ConfigCloseBtn = document.getElementById("tp1-config-close-btn");
+    const tp1ConfigDoneBtn = document.getElementById("tp1-config-done-btn");
+
+    const closeTp1ConfigModal = () => {
+        if (tp1ConfigModal) tp1ConfigModal.classList.add("hidden");
+    };
+
+    if (tp1ConfigBtn && tp1ConfigModal) {
+        tp1ConfigBtn.addEventListener("click", () => {
+            renderTp1ConfigPanel();
+            tp1ConfigModal.classList.remove("hidden");
+        });
+    }
+    if (tp1ConfigCloseBtn) tp1ConfigCloseBtn.addEventListener("click", closeTp1ConfigModal);
+    if (tp1ConfigDoneBtn) tp1ConfigDoneBtn.addEventListener("click", closeTp1ConfigModal);
+    if (tp1ConfigModal) {
+        tp1ConfigModal.addEventListener("click", (e) => {
+            if (e.target === tp1ConfigModal) closeTp1ConfigModal();
+        });
+    }
+
+    // Thêm đầu điểm TP1 mới
+    const addItemBtn = document.getElementById("tp1-add-item-btn");
+    const newItemInput = document.getElementById("tp1-new-item-input");
+    const handleAddTp1Item = () => {
+        if (!newItemInput || !currentGradebookClassCode) return;
+        const name = newItemInput.value.trim();
+        if (!name) return;
+        const config = getTp1Config(currentGradebookClassCode);
+        config.push({ id: `tp1_${Date.now()}`, name });
+        saveTp1Config(currentGradebookClassCode, config);
+        newItemInput.value = "";
+        renderTp1ConfigPanel();
+        renderGradebookTable();
+    };
+    if (addItemBtn) addItemBtn.addEventListener("click", handleAddTp1Item);
+    if (newItemInput) {
+        newItemInput.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") {
+                e.preventDefault();
+                handleAddTp1Item();
+            }
+        });
+    }
+
+    // Đổi tên / xóa đầu điểm TP1 (event delegation)
+    const tp1ConfigList = document.getElementById("tp1-config-list");
+    if (tp1ConfigList) {
+        tp1ConfigList.addEventListener("input", (e) => {
+            if (!e.target.classList.contains("tp1-rename-input")) return;
+            const itemId = e.target.dataset.itemId;
+            const config = getTp1Config(currentGradebookClassCode);
+            const target = config.find(c => c.id === itemId);
+            if (target) {
+                target.name = e.target.value.trim() || target.name;
+                saveTp1Config(currentGradebookClassCode, config);
+            }
+        });
+
+        tp1ConfigList.addEventListener("click", (e) => {
+            if (!e.target.classList.contains("tp1-config-remove-btn")) return;
+            const itemId = e.target.dataset.itemId;
+            const config = getTp1Config(currentGradebookClassCode).filter(c => c.id !== itemId);
+            saveTp1Config(currentGradebookClassCode, config);
+            renderTp1ConfigPanel();
+            renderGradebookTable();
+        });
+    }
+
+    // Bấm vào dòng sinh viên để mở chi tiết TP1
+    const gradebookTbody = document.getElementById("gradebook-tbody");
+    if (gradebookTbody) {
+        gradebookTbody.addEventListener("click", (e) => {
+            const row = e.target.closest("tr[data-student-id]");
+            if (!row) return;
+            openStudentDetailModal(row.dataset.studentId);
+        });
+    }
+
+    // Nhập điểm thành phần TP1 trong modal -> tự động tính lại TP1 và đồng bộ bảng
+    const sdItemsList = document.getElementById("sd-tp1-items-list");
+    if (sdItemsList) {
+        sdItemsList.addEventListener("input", (e) => {
+            if (!e.target.classList.contains("sd-tp1-score-input") || !activeDetailStudentId) return;
+            const itemId = e.target.dataset.itemId;
+            let rawVal = e.target.value;
+
+            const scoresMap = getTp1StudentScoresMap(currentGradebookClassCode);
+            if (!scoresMap[activeDetailStudentId]) scoresMap[activeDetailStudentId] = {};
+
+            if (rawVal === "") {
+                delete scoresMap[activeDetailStudentId][itemId];
+            } else {
+                let num = Number(rawVal);
+                if (Number.isNaN(num)) return;
+                if (num < 0) num = 0;
+                if (num > 10) num = 10;
+                scoresMap[activeDetailStudentId][itemId] = num;
+            }
+
+            saveTp1StudentScoresMap(currentGradebookClassCode, scoresMap);
+            renderGradebookTable();
+
+            const record = currentGradebookRecords.find(r => String(r.student_id) === String(activeDetailStudentId));
+            if (record) updateModalSummaryScores(record);
+        });
+    }
+
+    // Nhập điểm TP2 / TP3 trong modal
+    const bindComponentInput = (inputId, compKey) => {
+        const el = document.getElementById(inputId);
+        if (!el) return;
+        el.addEventListener("input", () => {
+            if (!activeDetailStudentId) return;
+            const record = currentGradebookRecords.find(r => String(r.student_id) === String(activeDetailStudentId));
+            if (!record) return;
+            if (!record.components) record.components = {};
+            if (!record.components[compKey]) record.components[compKey] = {};
+
+            if (el.value === "") {
+                record.components[compKey].score = null;
+            } else {
+                let num = Number(el.value);
+                if (Number.isNaN(num)) return;
+                if (num < 0) num = 0;
+                if (num > 10) num = 10;
+                record.components[compKey].score = num;
+            }
+            renderGradebookTable();
+            updateModalSummaryScores(record);
+        });
+    };
+    bindComponentInput("sd-tp2-input", "tp2");
+    bindComponentInput("sd-tp3-input", "tp3");
+
+    // Nút xóa nhanh điểm thành phần TP1 (×)
+    if (sdItemsList) {
+        sdItemsList.addEventListener("click", (e) => {
+            const clearBtn = e.target.closest(".sd-clear-btn[data-clear-item]");
+            if (!clearBtn || !activeDetailStudentId) return;
+            const itemId = clearBtn.dataset.clearItem;
+            const inputEl = sdItemsList.querySelector(`.sd-tp1-score-input[data-item-id="${itemId}"]`);
+            if (inputEl) {
+                inputEl.value = "";
+                inputEl.dispatchEvent(new Event("input", { bubbles: true }));
+            }
+        });
+    }
+
+    // Nút xóa nhanh điểm TP2 / TP3 (×)
+    const sdModalEl = document.getElementById("student-detail-modal");
+    if (sdModalEl) {
+        sdModalEl.addEventListener("click", (e) => {
+            const clearBtn = e.target.closest(".sd-clear-btn[data-clear-target]");
+            if (!clearBtn) return;
+            const targetInput = document.getElementById(clearBtn.dataset.clearTarget);
+            if (targetInput) {
+                targetInput.value = "";
+                targetInput.dispatchEvent(new Event("input", { bubbles: true }));
+            }
+        });
+    }
+
+    // Lưu điểm lên backend qua POST /api/teacher/grades/update
+    const saveGradesBtn = document.getElementById("sd-save-grades-btn");
+    if (saveGradesBtn) {
+        saveGradesBtn.addEventListener("click", async () => {
+            if (!activeDetailStudentId || !currentGradebookClassCode) return;
+            const record = currentGradebookRecords.find(r => String(r.student_id) === String(activeDetailStudentId));
+            if (!record) return;
+
+            const currentCls = cachedTeacherClasses.find(c => c.class_code === currentGradebookClassCode);
+            const courseCode = record.course_code || currentCls?.course_code || "";
+            const comps = record.components || {};
+            const keysToUpdate = ["tp1", "tp2", "tp3"];
+
+            saveGradesBtn.disabled = true;
+            saveGradesBtn.textContent = "Đang lưu...";
+            setSaveStatus("Đang đồng bộ điểm với hệ thống...", "info");
+
+            try {
+                for (const key of keysToUpdate) {
+                    const rawScore = comps[key]?.score;
+                    const scoreVal = (rawScore !== null && rawScore !== undefined && !Number.isNaN(Number(rawScore)))
+                        ? Number(rawScore)
+                        : null;
+                    const res = await fetch(`${API_BASE_URL}/api/teacher/grades/update`, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            student_id: String(record.student_id),
+                            course_code: courseCode,
+                            component_key: key,
+                            score: scoreVal,
+                            class_code: currentGradebookClassCode
+                        })
+                    });
+                    if (!res.ok) {
+                        const errData = await res.json().catch(() => ({}));
+                        throw new Error(errData.detail || `Lỗi HTTP ${res.status}`);
+                    }
+                }
+
+                await loadClassGradebook(currentGradebookClassCode);
+                const refreshed = currentGradebookRecords.find(r => String(r.student_id) === String(activeDetailStudentId));
+                if (refreshed) updateModalSummaryScores(refreshed);
+                setSaveStatus("Đã lưu điểm và đồng bộ bảng điểm thành công.", "success");
+            } catch (error) {
+                console.error("Lỗi khi lưu điểm:", error);
+                setSaveStatus(`Không thể đồng bộ lên server (${error.message}). Điểm vẫn được giữ tạm trên trình duyệt.`, "error");
+            } finally {
+                saveGradesBtn.disabled = false;
+                saveGradesBtn.textContent = "Lưu điểm";
+            }
+        });
+    }
+
+    // Phân tích AI cho sinh viên đang mở trong modal
+    const analyzeAiBtn = document.getElementById("sd-analyze-ai-btn");
+    if (analyzeAiBtn) {
+        analyzeAiBtn.addEventListener("click", () => {
+            if (!activeDetailStudentId) return;
+            triggerStudentAiAnalysis(activeDetailStudentId);
+        });
+    }
+
+    // Đóng modal chi tiết sinh viên
+    const sdModal = document.getElementById("student-detail-modal");
+    const sdCloseBtn = document.getElementById("sd-modal-close-btn");
+    const sdDoneBtn = document.getElementById("sd-modal-done-btn");
+    if (sdCloseBtn) sdCloseBtn.addEventListener("click", closeStudentDetailModal);
+    if (sdDoneBtn) sdDoneBtn.addEventListener("click", closeStudentDetailModal);
+    if (sdModal) {
+        sdModal.addEventListener("click", (e) => {
+            if (e.target === sdModal) closeStudentDetailModal();
         });
     }
 }
